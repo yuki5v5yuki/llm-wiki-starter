@@ -2,7 +2,17 @@
 
 **AI が育てる個人ナレッジベース（Obsidian Vault）の骨格と運用ルール一式。** 中身は空。構造・思想・手順書だけが入っている。
 
-> A Japanese-first template for a personal LLM Wiki built with Obsidian, Git, and coding agents. Read `DESIGN.md` for the design, `docs/nine-months.md` for the story, and `_starter/SETUP-AGENT.md` for the setup.
+## Start here in English
+
+This template helps you build a personal wiki that your AI assistants can share. Save an article or a note, then ask your AI to connect it to what you already know. It keeps the original and writes a **concept note** that brings together what different sources say about one topic. Any assistant you give access to the folder can pick up where the last one left off.
+
+You can start with **one AI assistant** that can edit files. The wiki itself uses plain Markdown files and Git to track changes. You can read it in Obsidian or any text editor. You don’t need to write code.
+
+Read [Nine months of building a wiki with AI](./docs/nine-months.en.md) for the story, or use the [guide to choosing components](./docs/components.md) to decide what you can skip. To get started, open your copy of this folder in your AI assistant and give it the [setup guide](./_starter/SETUP-AGENT.md) with this request.
+
+> Read `_starter/SETUP-AGENT.md` and help me set up this wiki. Ask me questions and explain the results in my language.
+
+**[Japanese is the source](./docs/nine-months.md). English parts are translations.** The component guide, setup instructions, rules, and templates are in Japanese.
 
 ---
 
