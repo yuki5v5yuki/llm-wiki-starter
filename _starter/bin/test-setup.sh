@@ -180,4 +180,28 @@ assert_not_path "$TEST_ROOT/contributor/user-home/.claude"
 assert_not_path "$TEST_ROOT/contributor/user-home/.codex"
 assert_contains "$TEST_ROOT/contributor/vault/_starter/harness/other-llm/README.md" '書き込み先は `00_inbox/` のみ'
 
+# Step 6 の案内は持ち主の選択と言語に従い、Git は変更しない。
+make_fixture guidance
+for lang in ja en; do
+  for choice in on off; do
+    output="$TEST_ROOT/guidance/$lang-$choice"
+    run_setup guidance --owner Tester --agents none --dry-run --lang "$lang" --auto-commit "$choice" >"$output"
+    case "$lang" in
+      ja) assert_contains "$output" '== 3. 次にやること ==';;
+      en) assert_contains "$output" '== 3. Next steps ==';;
+    esac
+    case "$choice" in
+      on) assert_contains "$output" 'git commit -m';;
+      off)
+        assert_not_contains "$output" 'git commit -m'
+        assert_not_contains "$output" 'git add'
+        assert_not_contains "$output" 'push'
+        ;;
+    esac
+  done
+done
+run_setup guidance --owner Tester --agents none --dry-run >"$TEST_ROOT/guidance/unset"
+assert_not_contains "$TEST_ROOT/guidance/unset" 'git commit -m'
+assert_contains "$TEST_ROOT/guidance/vault/AGENTS.md" '{{OWNER}}'
+
 printf 'PASS: setup.sh installer tests\n'

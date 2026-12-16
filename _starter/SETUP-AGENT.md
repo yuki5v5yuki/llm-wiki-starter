@@ -22,7 +22,7 @@
 
 ## Step 0: 前提を確認する
 
-最初に`git status --short`を実行し、他の作業の未コミット変更がないか確認する。変更が重なる場合は初期化を続けず、対象をユーザーへ報告する。
+最初に`git --no-optional-locks status --short`を実行し、他の作業の未コミット変更がないか読み取りで確認する。変更が重なる場合は初期化を続けず、対象をユーザーへ報告する。
 
 Codex Desktopで実行する場合は、**LocalでこのVaultをprimary folderとして開いていること**を確認する。初期セットアップをCloudやWorktreeで実行しない。CloudはローカルVaultを扱えず、WorktreeはObsidianが見ている本体と別コピーになる。
 
@@ -40,7 +40,9 @@ git config --get user.name && git config --get user.email
 
 ## Step 1: ユーザーに聞く（8 問）
 
-一度にまとめて聞く。答えが無い項目は既定値を使う。
+一度にまとめて聞き、質問を出したら**その場で応答を終える**。持ち主から明示的な返答を受け取るまで、既定値で進めたり、ファイル・設定を変えたり、セットアップ（dry-run を含む）や Git の書き込みを実行したりしない。返答がなければそのまま待つ。既定値は、持ち主が回答し、残りを任せると明示した後で使える。回答があいまいで初期化に必要な選択が残る場合は、確認して再び応答を終える。
+
+Ask the setup questions in the owner's language, then end the turn. Wait for an explicit reply before changing files or settings, running setup (even as a dry run), or writing to Git. If no reply arrives, stop. Use defaults only for choices the owner explicitly leaves to you.
 
 | # | 質問 | 既定値 | 決まる変数 |
 |---|---|---|---|
@@ -50,7 +52,7 @@ git config --get user.name && git config --get user.email
 | 4 | スマホやブラウザから URL を投げる場所（投函口）は？ ①Vault 内のテキストファイル `00_inbox/urls.md` ②Notion の DB ③Obsidian Web Clipper のみ ④まだ決めない | ① | `INTAKE` |
 | 5 | Git リモート（GitHub など）を使いますか？ | 使わない（ローカル git のみ） | `REMOTE` |
 | 6 | クラウド AI に絶対見せてはいけない資料はありますか？（家族・仕事・顧客の情報など） | ない | `RESTRICTED` |
-| 7 | ingest / compileが成功した時、変更を自動commitしますか？ | する | `AUTO_COMMIT` |
+| 7 | 初期化の変更をコミットし、以後も ingest / compile が成功した時に自動コミットしますか？「しない」なら、初期化後も変更は未ステージ・未コミットで残します | する | `AUTO_COMMIT` |
 | 8 | commit後に承認済みの非公開リモートへ自動pushしますか？ | **しない**（ローカルのみ） | `AUTO_PUSH` |
 
 任意で 9 問目: 「あなたはコードを書く人ですか、AI に書いてもらう側ですか？」 → `50_meta/profile.md` の技術レベルと、`50_meta/deliverable-style.md` を残すか薄くするかに使う。
@@ -63,9 +65,11 @@ git config --get user.name && git config --get user.email
 
 ```bash
 cd <VAULT_PATH>
-bash _starter/bin/setup.sh --vault "<VAULT_PATH>" --owner "<OWNER>" --agents codex,claude-code --dry-run
-bash _starter/bin/setup.sh --vault "<VAULT_PATH>" --owner "<OWNER>" --agents codex,claude-code
+bash _starter/bin/setup.sh --vault "<VAULT_PATH>" --owner "<OWNER>" --agents codex,claude-code --lang ja --auto-commit on --dry-run
+bash _starter/bin/setup.sh --vault "<VAULT_PATH>" --owner "<OWNER>" --agents codex,claude-code --lang ja --auto-commit on
 ```
+
+上の例のエージェントと `--auto-commit on|off` は、持ち主の答えに合わせる。初回コミットなどの次の手順を英語で表示するには `--lang en`、日本語で表示するには `--lang ja` を使う。ほかの言語では AI が案内を訳す。これらのオプションは案内だけを変え、Git を操作しない。
 
 スクリプトがやること:
 1. `AGENTS.md` `CONTRIBUTING.md` `50_meta/profile.md` の `{{OWNER}}` を置換
@@ -135,6 +139,8 @@ ingestが処理に成功した行だけ`- [x]`に変わる。このファイル�
 
 ## Step 6: Git
 
+`AUTO_COMMIT=しない` の場合は `git status --short` で確認して終える。この初期化では `git init`、ステージ、コミット、push を行わない。`AUTO_COMMIT=する` の場合だけ、以下を実行する。
+
 ```bash
 cd <VAULT_PATH>
 git init -b main 2>/dev/null || git init
@@ -185,6 +191,6 @@ _starter/examples/hello-wiki/README.md を読み、ネット接続とpushを使�
 2. `50_meta/profile.md` を埋める
 3. `INDEX.md` の柱を決める
 4. 同梱済みの`00_inbox/urls.md`を投函口として確認する
-5. Gitで初期化し、今回のパスだけをステージする。名前を検査してコミットし、承認済みの同期先があれば運用設定に従い push する
+5. 自動コミットを選んだ場合だけ、Gitで初期化して今回のパスをステージし、名前を検査してコミットする。push するのは承認済みの同期先があり、設定で選んだ場合だけ。自動コミットを選ばなければ確認だけ行い、変更を未ステージ・未コミットで残す
 6. 新しいCodexタスクでAGENTSと4スキルを確認する
 7. Hello Wikiを実行し、lintが`errors=0`、検索が1件以上なら完了

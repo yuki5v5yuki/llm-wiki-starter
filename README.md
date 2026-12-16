@@ -10,7 +10,9 @@ You can start with **one AI assistant** that can edit files. The wiki itself use
 
 Read [Nine months of building a wiki with AI](./docs/nine-months.en.md) for the story, or use the [guide to choosing components](./docs/components.md) to decide what you can skip. To get started, open your copy of this folder in your AI assistant and give it the [setup guide](./_starter/SETUP-AGENT.md) with this request.
 
-> Read `_starter/SETUP-AGENT.md` and help me set up this wiki. Ask me questions and explain the results in my language.
+> Set up a personal wiki for me in this repository.
+
+The repository's AI instructions point to the setup guide. The assistant should ask in your language and wait for your reply before changing files. You can choose whether setup creates a local Git commit.
 
 **[Japanese is the source](./docs/nine-months.md). English parts are translations.** The component guide, setup instructions, rules, and templates are in Japanese.
 

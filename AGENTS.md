@@ -17,6 +17,14 @@
 
 ---
 
+## このテンプレートを初めて自分用に設定するとき
+
+新しいコピーを持ち主から初期化するよう頼まれたら、作業前に [初期化手順](_starter/SETUP-AGENT.md) を読む。質問したらその応答を終え、持ち主から明示的な返答があるまで変更しない。初期化済みの Wiki を普段使うときは、この手順を繰り返さない。
+
+For first-time setup of a fresh copy, follow the [setup guide](_starter/SETUP-AGENT.md). Ask in the owner's language and end your turn without making changes until they reply. For routine work in an existing wiki, do not run setup again.
+
+---
+
 ## 30 秒で理解するなら
 
 - **この Wiki は** {{OWNER}} の個人ナレッジベース（Obsidian Vault）

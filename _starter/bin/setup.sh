@@ -14,6 +14,8 @@ DRY=0
 SKIP_HARNESS=0
 CODEX_GLOBAL=0
 UNINSTALL_CODEX_GLOBAL=0
+OUTPUT_LANG=ja
+AUTO_COMMIT=unset
 NORMALIZED_AGENTS=()
 CODEX_SKILL_NAMES=(wiki-ingest compile-wiki wiki-pipeline wiki-journal)
 
@@ -25,6 +27,8 @@ usage() {
 options:
   --dry-run                    変更内容だけを表示する
   --skip-harness               エージェント用ファイルを配置しない
+  --lang ja|en                 次の手順を表示する言語（既定: ja）
+  --auto-commit on|off         初回コミットの案内のみ変更する。Git は操作しない
   --codex-global               この Vault への案内を Codex の全プロジェクトへ追加する（明示 opt-in）
   --uninstall-codex-global     この Vault が追加した Codex のグローバル設定を安全に外す
   -h, --help                   このヘルプを表示する
@@ -43,6 +47,8 @@ while [ "$#" -gt 0 ]; do
     --vault) need_value "$@"; VAULT="$2"; shift 2;;
     --owner) need_value "$@"; OWNER="$2"; shift 2;;
     --agents) need_value "$@"; AGENTS="$2"; shift 2;;
+    --lang) need_value "$@"; OUTPUT_LANG="$2"; shift 2;;
+    --auto-commit) need_value "$@"; AUTO_COMMIT="$2"; shift 2;;
     --dry-run) DRY=1; shift;;
     --skip-harness) SKIP_HARNESS=1; shift;;
     --codex-global) CODEX_GLOBAL=1; shift;;
@@ -53,6 +59,8 @@ while [ "$#" -gt 0 ]; do
 done
 
 # --- 入力を検証してから、初めて書き込みを行う ---
+case "$OUTPUT_LANG" in ja|en) ;; *) die "--lang: expected ja or en";; esac
+case "$AUTO_COMMIT" in on|off|unset) ;; *) die "--auto-commit: expected on or off";; esac
 [ -d "$VAULT" ] || die "Vault が見つかりません: $VAULT"
 VAULT="$(cd "$VAULT" && pwd -P)"
 [ -f "$VAULT/AGENTS.md" ] || die "Vault 直下に AGENTS.md がありません: $VAULT"
@@ -339,13 +347,38 @@ else
   done
 fi
 say
-say "== 3. 次にやること =="
-say "  - 50_meta/profile.md を埋める（技術レベルは必ず）"
-say "  - INDEX.md と 20_concepts/INDEX.md の <最初の柱> を決める"
-say "  - 同梱済みの投函口を確認する（既定: 00_inbox/urls.md）"
-say "  - git status --short で確認し、この初期化で触ったパスだけ git add <path...>"
-say "  - ステージ後に python3 scripts/wiki-paths.py check"
-say "  - git commit -m 'init: llm-wiki-starter から Vault を初期化'"
-say "  - 承認済みの非公開同期先があれば、check --ref HEAD を通してから運用設定に従って push"
-say "  - python3 scripts/wiki-lint.py --quiet  → errors=0 を確認"
-say "  詳細: _starter/SETUP-AGENT.md"
+if [ "$OUTPUT_LANG" = en ]; then
+  say "== 3. Next steps =="
+  say "  - Fill in 50_meta/profile.md, including coding experience."
+  say "  - Choose the first topic in INDEX.md and 20_concepts/INDEX.md."
+  say "  - Check the inbox for links (default: 00_inbox/urls.md)."
+  say "  - Review changes with git status --short."
+  case "$AUTO_COMMIT" in
+    on)
+      say "  - Per Step 6, stage only the files changed by setup and run python3 scripts/wiki-paths.py check."
+      say "  - git commit -m 'init: set up personal wiki'"
+      say "  - Push only if the owner enabled it for an approved private remote, after checking HEAD."
+      ;;
+    off) say "  - Leave changes unstaged and uncommitted.";;
+    unset) say "  - Confirm the owner's Git preference before staging or saving a commit.";;
+  esac
+  say "  - Run python3 scripts/wiki-lint.py --quiet and check for errors=0."
+  say "  Details: _starter/SETUP-AGENT.md"
+else
+  say "== 3. 次にやること =="
+  say "  - 50_meta/profile.md を埋める（技術レベルは必ず）"
+  say "  - INDEX.md と 20_concepts/INDEX.md の <最初の柱> を決める"
+  say "  - 同梱済みの投函口を確認する（既定: 00_inbox/urls.md）"
+  say "  - git status --short で変更を確認する"
+  case "$AUTO_COMMIT" in
+    on)
+      say "  - Step 6 に沿って今回のファイルだけをステージし、python3 scripts/wiki-paths.py check を実行する"
+      say "  - git commit -m 'init: llm-wiki-starter から Vault を初期化'"
+      say "  - 持ち主が承認済みの非公開同期先への push を有効にした場合だけ、HEAD を検査してから push する"
+      ;;
+    off) say "  - 変更を未ステージ・未コミットで残す";;
+    unset) say "  - ステージやコミットの前に、持ち主の Git の希望を確認する";;
+  esac
+  say "  - python3 scripts/wiki-lint.py --quiet  → errors=0 を確認"
+  say "  詳細: _starter/SETUP-AGENT.md"
+fi
