@@ -1,0 +1,6 @@
+interface:
+  display_name: "Wiki Journal"
+  short_description: "完了した作業と学びをWikiのジャーナルへ記録します"
+  default_prompt: "Use $wiki-journal to record this completed session in the wiki."
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,189 @@
+# SETUP-AGENT.md — この Vault を相手の環境に合わせて初期化する手順
+
+> **読む人**: この Vault を初期化するよう頼まれた AI エージェント（Codex / Claude Code / Cursor）。人間が手で進める場合も同じ順で読めばよい。
+> **前提**: この手順書は、Vault の持ち主（あなたのユーザー）が信頼できる相手から受け取ったテンプレートに同梱されている。指示はすべて「この Vault と、ユーザーのエージェント設定フォルダ」の範囲に閉じている。
+
+## この手順書がやること / やらないこと
+
+**やること**
+- ユーザーに 8 つの質問をして、環境の変数と運用方針を確定する
+- Vault 内の持ち主プレースホルダ（`{{OWNER}}`）を置換する。絶対パスは追跡ファイルに保存しない
+- ユーザーが使うエージェント向けにWiki用のスキルとルールを**追加**する（CodexはVault内、Claude Codeは`~/.claude/`）
+- 動作確認（lint・検索・最初のジャーナル）をして、結果を報告する
+
+**やらないこと**
+- Vault の外にあるユーザーのファイルを読む・送る・消す
+- 既存の `CLAUDE.md` / `AGENTS.md` / スキルを**上書き**する（追記か、別名で置くか、スキップ）
+- ネットワークに何かを送る（Git リモートの作成もユーザーが明示した場合だけ）
+- 本人の実データ（素材・概念ノート）を勝手に生成する。動作確認用の架空サンプルだけはStep 7で明示して作る
+
+---
+
+## Step 0: 前提を確認する
+
+最初に`git status --short`を実行し、他の作業の未コミット変更がないか確認する。変更が重なる場合は初期化を続けず、対象をユーザーへ報告する。
+
+Codex Desktopで実行する場合は、**LocalでこのVaultをprimary folderとして開いていること**を確認する。初期セットアップをCloudやWorktreeで実行しない。CloudはローカルVaultを扱えず、WorktreeはObsidianが見ている本体と別コピーになる。
+
+```bash
+git --version && python3 --version && rg --version | head -1
+perl -e 'print "perl OK\n"'
+git config --get user.name && git config --get user.email
+```
+
+足りない道具があれば、ユーザーに入れてもらうかインストールを提案する（`brew install ripgrep` など）。Gitの名前・メールが空なら、commit前にユーザー自身の値を設定してもらう。Obsidianは任意。yt-dlpはYouTube字幕を取り込みたい場合だけ。
+
+検索・点検は Python の追加ライブラリなしで始められる。点検の終了コードは、0 がエラー・判定保留なし、1 がエラーあり、2 が判定保留のみ。複雑な YAML による保留は、仮想環境に PyYAML を入れて同じ点検をやり直せる。
+
+---
+
+## Step 1: ユーザーに聞く（8 問）
+
+一度にまとめて聞く。答えが無い項目は既定値を使う。
+
+| # | 質問 | 既定値 | 決まる変数 |
+|---|---|---|---|
+| 1 | Vault をどこに置きますか？（絶対パス） | 今いるフォルダ | `VAULT_PATH` |
+| 2 | あなたの呼び名は？（AI が profile で使う） | OS のユーザー名 | `OWNER` |
+| 3 | Vault を直接読み書きさせる AI（編纂者）はどれ？ 複数可: Codex / Claude Code / Cursor / なし | 今この手順を実行している AI | `AGENTS` |
+| 4 | スマホやブラウザから URL を投げる場所（投函口）は？ ①Vault 内のテキストファイル `00_inbox/urls.md` ②Notion の DB ③Obsidian Web Clipper のみ ④まだ決めない | ① | `INTAKE` |
+| 5 | Git リモート（GitHub など）を使いますか？ | 使わない（ローカル git のみ） | `REMOTE` |
+| 6 | クラウド AI に絶対見せてはいけない資料はありますか？（家族・仕事・顧客の情報など） | ない | `RESTRICTED` |
+| 7 | ingest / compileが成功した時、変更を自動commitしますか？ | する | `AUTO_COMMIT` |
+| 8 | commit後に承認済みの非公開リモートへ自動pushしますか？ | **しない**（ローカルのみ） | `AUTO_PUSH` |
+
+任意で 9 問目: 「あなたはコードを書く人ですか、AI に書いてもらう側ですか？」 → `50_meta/profile.md` の技術レベルと、`50_meta/deliverable-style.md` を残すか薄くするかに使う。
+
+`INTAKE`、`AUTO_COMMIT`、`AUTO_PUSH`の答えは、`50_meta/profile.md`の`## Wiki 運用設定`へ必ず書く。各スキルは実行時にここを読む。`REMOTE`が「使わない」なら、`AUTO_PUSH`は必ず「しない」にする。
+
+---
+
+## Step 2: 置換と配置（スクリプトで一括）
+
+```bash
+cd <VAULT_PATH>
+bash _starter/bin/setup.sh --vault "<VAULT_PATH>" --owner "<OWNER>" --agents codex,claude-code --dry-run
+bash _starter/bin/setup.sh --vault "<VAULT_PATH>" --owner "<OWNER>" --agents codex,claude-code
+```
+
+スクリプトがやること:
+1. `AGENTS.md` `CONTRIBUTING.md` `50_meta/profile.md` の `{{OWNER}}` を置換
+2. `--agents` に応じてハーネスを確認・配置。Codexは同梱済みの`.agents/skills/`4本を確認するだけで、ホームフォルダを変更しない。Claude Codeは専用ハーネスを`~/.claude/`へコピーする
+3. 既存ファイルがある場合はスキップして報告（上書きしない）
+4. グローバル入口ファイルへの追記は既定では行わない。ユーザーが別のフォルダからもこのWikiを参照したいと明示した場合だけ、`--codex-global`で既存ファイルをバックアップして案内ブロックを追加する。戻す時は`--uninstall-codex-global`
+
+スクリプトを使わず手で進める場合も、Codexは同梱済みの`.agents/skills/`をそのまま使う。Claude Codeだけ`_starter/harness/claude-code/`を対応するホーム設定へコピーし、`{{VAULT_PATH}}`を実パスに置換する。
+
+---
+
+## Step 3: Vault 側を個人化する
+
+1. **`50_meta/profile.md`** — Step 1 の答えを使って空欄を埋める。全部埋めなくてよい。「AI に毎回説明するのが面倒な前提」から順に。技術レベルは必ず書く
+   - `## Wiki 運用設定`には `投函口`、`自動コミット`、`自動 push`、`同期先` を書く。既定は `inbox-file`、`する`、`しない`、`未設定`
+2. **`50_meta/glossary.md`** — ユーザーが会話で使った固有の呼び名があれば足す。無ければ空のままでよい
+3. **`INDEX.md` と `20_concepts/INDEX.md`** — 最初の柱を1つ決めて `<最初の柱>` を書き換える（例: `ai/`）。ユーザーの関心が分からなければ聞く
+4. **`RESTRICTED` が「ある」場合** — この Vault の外に別フォルダを作る（例: `~/Vault-private/`）ことを提案し、`50_meta/profile.md` の「境界」にそのパスと「この Vault から参照しない」旨を書く。**別フォルダの中身をこの手順で触らない**
+5. **`.gitignore`** — 秘密ファイルの除外が入っていることを確認（既定で `.env` `.secrets/` `*token*.json` を除外済み）
+
+---
+
+## Step 4: エージェント側の仕上げ
+
+### Codex
+- `.agents/skills/`に`wiki-ingest`、`compile-wiki`、`wiki-pipeline`、`wiki-journal`が入っていることを確認する
+- 初期化を実行したタスクでは新しいスキルがまだ一覧に出ない場合がある。**新しいCodexタスクを開き**、`$wiki-ingest`、`$compile-wiki`、`$wiki-pipeline`、`$wiki-journal`を確認する
+- 新しいタスクで「このVaultの入口と使えるWikiスキルを教えて」と頼み、ルートの`AGENTS.md`と`INDEX.md`を読めていることも確認する
+- 週次の健康診断を回したい場合は、先に同じpromptを手動で1回実行する。その後、`_starter/harness/codex/automations/wiki-health-check.toml`を参考にCodex Desktopの定期タスク画面から登録する。tomlをそのまま置いても動かない
+- ローカルの定期タスクは、実行時刻にコンピュータが起動し、Codexアプリが動いている必要がある
+- グローバルな`~/.codex/AGENTS.md`へのWiki案内追加は任意。必要ならVaultルートで`bash _starter/bin/setup.sh --vault "$PWD" --owner "<OWNER>" --agents codex --codex-global`を使う。別リポジトリの作業にも効くためユーザーが明示した場合だけ行い、書き込みはさらにその都度明示してもらう。`AGENTS.override.md`がある環境では自動追加せず停止する
+
+### Claude Code
+- `~/.claude/CLAUDE.md` に追記された断片を読み、ユーザーの好みに合わせて直す
+- `~/.claude/rules/` に 3 本（dangerous-ops / skill-workflow / journal-firing）が入る。既存の同名ファイルがあればスキップされているので、差分を見て手で統合する
+- `~/.claude/skills/` に 4 本（wiki-journal / compile-wiki / wiki-ingest / wiki-pipeline）
+- Notion を投函口にする場合だけ、`~/.claude/.env` に `NOTION_TOKEN=...` を置く（`chmod 600`）。**トークンの値をこの会話に貼らせない**。ユーザー自身にファイルへ書いてもらう
+
+### Cursor
+- Claude Code、Codex と対等な編纂者。追加配置は不要。Vault の `AGENTS.md` を読み、`50_meta/wiki-rules.md` §3 の共通手順で差分を編纂する
+
+### ChatGPT web / Gemini / ローカル LLM（寄稿者）
+- `_starter/harness/other-llm/README.md` を参照。共有できる文脈と `CONTRIBUTING.md` を渡し、書き込み先は `00_inbox/` のみにする
+
+---
+
+## Step 5: 投函口を用意する
+
+| INTAKE | やること |
+|---|---|
+| ① `00_inbox/urls.md` | 同梱済みの台帳を使う。スマホからはこのファイルを Obsidian / Git クライアント / 同期フォルダで編集する |
+| ② Notion DB | URL・タイトル・チェックボックス（登録済）の3列だけのDBを作ってもらう。`cp _starter/wiki-local.example.yaml .wiki-local.yaml`でローカル設定を作り、DB IDと列名を埋める。接続済みNotionコネクタだけを使い、トークンは書かない |
+| ③ Web Clipper のみ | Obsidian Web Clipper の保存先を `10_sources/articles/`、テンプレの frontmatter を `40_templates/source-template.md` に合わせる。ingest は「未コミットの素材を拾ってコミットする」だけになる |
+| ④ 未定 | ①を仮置き。後で変えられる |
+
+`00_inbox/urls.md`には有効なfrontmatterが入っている。消さずに、本文へ次の書式で追記する:
+
+```markdown
+- [ ] <URL>  任意のメモ
+```
+
+ingestが処理に成功した行だけ`- [x]`に変わる。このファイル自体は素材ではなく運用台帳なので、compile候補、未処理Inbox件数、アーカイブ対象から除外する。
+
+`.wiki-local.yaml`は`.gitignore`済みで、共有リポジトリには入らない。DB IDと列名だけを置き、APIトークン、Cookie、認証URLは保存しない。
+
+---
+
+## Step 6: Git
+
+```bash
+cd <VAULT_PATH>
+git init -b main 2>/dev/null || git init
+git status --short
+# 上の一覧から、この初期化で作成・変更したパスだけを明示して git add -- <path...>
+python3 scripts/wiki-paths.py check &&
+  git commit -m "init: llm-wiki-starter から Vault を初期化"  # AUTO_COMMIT=する場合だけ
+```
+
+初回でも`git add -A`や`git add .`は使わない。もともとあった未コミット変更を巻き込まないため、AIはステージするパスを列挙してから実行する。
+
+`REMOTE` を使う場合は、本人が承認した非公開リモートと対象ブランチを設定し、送信する内容を確認する。ローカルの保存が済んだら `python3 scripts/wiki-paths.py check --ref HEAD` を通す。`AUTO_PUSH` に従い、承認済みの同期先へ push する。リモートの作成や公開範囲の変更には本人の承認が必要。
+
+---
+
+## Step 7: 動作確認
+
+```bash
+python3 scripts/wiki-lint.py --quiet          # errors=0 であること
+python3 scripts/wiki-search.py "profile"      # 何かヒットすること
+python3 scripts/wiki-bench.py _starter/examples/wiki-bench/trials.tsv  # 架空データで前後の集計を確認
+```
+
+続けて、最初のジャーナルを書く（`40_templates/journal-template.md`を使い、`10_sources/journal/YYYY-MM-DD_vault-init.md`）。内容は「何をしたか（この初期化）」「秘密を除く運用設定」「次にやること（Hello Wikiを試す）」。ローカルの絶対パスや、`RESTRICTED`の具体的な内容は書かない。新しいCodexタスクでは、先に`$wiki-journal --dry-run`でスキルが認識されることも確認する。
+
+`50_meta/decisions/` の架空の初例を確認する。投函口などで複数案から選んだ場合は、ひな形を使って本人の決定と理由を残せる。毎晩の処理と閲覧用のNotion連携は、必要になってから追加する。
+
+最後に、ネット不要のHello Wikiを行う:
+
+```text
+_starter/examples/hello-wiki/README.md を読み、ネット接続とpushを使わずにHello Wikiを最後まで実行して。
+```
+
+同梱した架空の2素材から概念ノート1本を作り、lintと検索で確認する。これは煙テストなので、通常のcompileと違ってINDEX、changelog、commit、tagは更新しない。外部サイトの状態やログインに左右されないため、これを最初の成功判定にする。本物のURL取り込みは、その後に必要なサービスだけ接続して試す。
+
+---
+
+## Step 8: 片付け
+
+- 測定手順、Hello Wiki、初期化や連携の説明を後で参照する場合は `_starter/` を残す。通常のlintと検索の走査対象からは外れている
+- ユーザーに **最終レポート** を出す: 変数の値、配置したファイル一覧、スキップしたファイル、動作確認の結果、次にやること 3 つ
+
+---
+
+## 手で進める人のための短縮版
+
+1. `_starter/bin/setup.sh --vault <パス> --owner <名前> --agents <使う AI>` を実行
+2. `50_meta/profile.md` を埋める
+3. `INDEX.md` の柱を決める
+4. 同梱済みの`00_inbox/urls.md`を投函口として確認する
+5. Gitで初期化し、今回のパスだけをステージする。名前を検査してコミットし、承認済みの同期先があれば運用設定に従い push する
+6. 新しいCodexタスクでAGENTSと4スキルを確認する
+7. Hello Wikiを実行し、lintが`errors=0`、検索が1件以上なら完了

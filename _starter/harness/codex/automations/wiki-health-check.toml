@@ -1,0 +1,16 @@
+# Codex Desktop の定期タスク（Scheduled tasks / Automations）の例:
+# 週1回、読むだけの Wiki 健康診断。
+#
+# このファイルをそのまま ~/.codex/automations/ に置いても動かない。
+# `id` / `target.project_id` / `created_at` は Codex が生成するので、
+# Codex アプリの定期タスク画面で新規作成し、下の内容を参考に登録する。
+# 「直さない、報告だけ」にしてあるのは、壊さずに毎週回すため（DESIGN.md §5）。
+
+version = 1
+kind = "cron"
+name = "Wiki健康診断"
+prompt = "Inspect the current Codex project folder as a read-only weekly Wiki health check. First read `INDEX.md`, `50_meta/profile.md`, and `50_meta/wiki-rules.md`. Then check: (1) remaining files in `00_inbox/` that appear unprocessed, excluding the control queue `00_inbox/urls.md` from the note count while reporting its unchecked row count separately, (2) project notes in `30_projects/` that may be stale or stopped based on their metadata and recent changes, (3) likely broken Obsidian internal links in recently changed Markdown files, and (4) obvious frontmatter or naming-rule problems in recently changed notes (run `python3 scripts/wiki-lint.py` if available). (5) committed path checks with `python3 scripts/wiki-paths.py check --ref HEAD` if available. Keep the report concise and in the owner's language (see profile). Use the sections `今週の状態`, `要確認`, and `次にやるなら1つ`. Do not modify, move, delete, commit, or push any files. Do not touch any private vault outside this folder. Clearly distinguish newly detected issues from pre-existing wiki-wide lint noise."
+status = "ACTIVE"
+rrule = "FREQ=WEEKLY;BYDAY=FR;BYHOUR=20;BYMINUTE=0;BYSECOND=0"
+execution_environment = "local"
+# 登録時はCodexアプリで、このVaultを保存済みプロジェクトとして選ぶ。

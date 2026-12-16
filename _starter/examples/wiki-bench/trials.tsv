@@ -1,0 +1,9 @@
+phase	question	result	read_bytes	seconds
+before	q1	correct	1200	12
+before	q1	correct	1300	13
+before	q1	incorrect	1100	11
+before	q1	error	0	20
+after	q1	correct	600	8
+after	q1	correct	650	9
+after	q1	correct	700	10
+after	q1	correct	450	7

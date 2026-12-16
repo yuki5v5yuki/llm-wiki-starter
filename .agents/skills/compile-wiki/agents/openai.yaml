@@ -1,0 +1,6 @@
+interface:
+  display_name: "Compile Wiki"
+  short_description: "新着素材を読み比べてWikiの概念ノートへ編みます"
+  default_prompt: "Use $compile-wiki to compile the new local sources into concept notes."
+policy:
+  allow_implicit_invocation: false

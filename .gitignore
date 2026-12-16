@@ -1,0 +1,33 @@
+# Obsidian の個人設定（共有不要）
+.obsidian/workspace*
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/plugins/
+
+# 各エージェントの作業ディレクトリ・ログ
+.claude/worktrees/
+.claude/settings.local.json
+.codex/
+.cursor/
+.playwright-mcp/
+.claudian/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# ゴミ箱・ローカルバックアップ
+.trash/
+.sync-backups/
+
+# 秘密情報（Vault に置かない。置き場所は _starter/SETUP-AGENT.md 参照）
+.env
+.wiki-local.yaml
+.secrets/
+*.token.json
+*token*.json

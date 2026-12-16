@@ -1,0 +1,6 @@
+interface:
+  display_name: "Wiki Ingest"
+  short_description: "未処理URLを安全にWikiの生素材へ取り込みます"
+  default_prompt: "Use $wiki-ingest to ingest the queued public URLs into this wiki."
+policy:
+  allow_implicit_invocation: false

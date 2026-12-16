@@ -1,0 +1,10 @@
+# Notionを投函口にする場合だけ、このファイルをVault直下の
+# `.wiki-local.yaml`へコピーして値を埋める。
+# APIトークン、Cookie、署名付きURLは書かない。
+version: 1
+intake: notion
+notion:
+  database_id: ""
+  title_property: "Name"
+  url_property: "URL"
+  done_property: "登録済"

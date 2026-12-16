@@ -1,0 +1,10 @@
+# ~/.codex/config.toml に足すもの（任意）。Wiki 運用に必須の設定は無い。
+#
+# [features]
+# memories = true     # 本人の好みを Codex 側に覚えさせる。Wiki とは別レイヤ（DESIGN.md §7-8）
+#
+# Vault を trusted にすると、そのリポジトリ内の `.codex/config.toml` を読み込める。
+# これは sandbox や approval を回避する設定ではなく、承認ダイアログを減らす保証もない。
+# リポジトリ固有の `.codex/config.toml` を使わないなら、この設定は不要。
+# [projects."{{VAULT_PATH}}"]
+# trust_level = "trusted"
