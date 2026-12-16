@@ -96,11 +96,7 @@
 | `doc-coauthoring` | 複数人で文書の論点を決め、本文を整える |
 | `frontend-slides` | ブラウザで読めるスライドを作る |
 | `internal-comms` | 組織内向けの案内や報告を書く |
-| `interview` | 会話から必要な要件を聞き取る |
-| `notion-bookmark` | 選んだページの控えをNotionへ整理する |
-| `notion-memo-to-bookmark` | 既存のメモをブックマークの形へ整理する |
 | `pptx` | PowerPoint形式のスライドを作成、編集する |
-| `wiki-commit` | 対象ファイルを選んでWikiの履歴に変更を記録する |
 
 ### Claude Code・常駐 AI・常駐 AI 構成 1
 

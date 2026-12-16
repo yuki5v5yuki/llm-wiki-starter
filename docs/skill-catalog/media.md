@@ -107,7 +107,6 @@
 | `suno-hiragana` | 歌詞の日本語の読みをひらがなで整える |
 | `suno-lyrics` | Suno向けに歌詞や曲の構成を整える |
 | `theme-factory` | 資料やページに使う色と字体のテーマを作る |
-| `visual-explain` | 手順や関係の説明を図にする |
 
 ### 常駐 AI
 
