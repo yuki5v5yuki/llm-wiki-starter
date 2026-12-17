@@ -218,7 +218,7 @@ To be honest, this is not solved. I thought I was keeping "do not write anything
 
 ## 5. What was not in the blueprint but stayed
 
-### 5-1. Three editors. Separate the entry points by writer
+### 5-1. I used three editors. Separate the entry points by writer
 
 At first only Claude Code was an "editor" that edits the wiki directly; Codex was a "contributor" that only drops things into `00_inbox/` (the inbox). I thought restricting permissions would keep it safe.
 

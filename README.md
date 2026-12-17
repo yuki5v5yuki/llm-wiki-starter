@@ -1,6 +1,20 @@
 # llm-wiki-starter
 
-**AI が育てる個人ナレッジベース（Obsidian Vault）の骨格と運用ルール一式。** 中身は空。構造・思想・手順書だけが入っている。
+**記事やメモを入れると、AI が読み比べて、あとから探せる自分用の Wiki にまとめてくれます。**
+
+## はじめ方
+
+1. この GitHub ページの **Use this template** で自分用のリポジトリを作り、パソコンにコピー（clone）する。日記や仕事のメモを入れるなら **Private（非公開）** を選ぶ。GitHub を使わないなら **Code → Download ZIP** で保存して展開する。
+2. ファイルを編集できる AI でそのフォルダ自体を開き、「`_starter/SETUP-AGENT.md` を読んで、このフォルダに私の Wiki を作って」と頼む。AI が設定を質問するので、答えてから作業を始めてもらう。
+3. 初期化後、新しい AI タスクで `INDEX.md` と `50_meta/profile.md`、使う Wiki スキルが見えるか確かめる。[Hello Wiki](./_starter/examples/hello-wiki/README.md) で練習し、同じフォルダを Obsidian で開く。
+
+### Hello Wiki の例
+
+同梱の架空の素材2件を読み比べて、両方にリンクした概念ノートを1件作ります。
+
+| 素材の抜粋 | まとめた概念ノートの抜粋 |
+|---|---|
+| 「1日の通知18件のうち、人が確認する必要があったのは完了2件と停止1件だけだった。」<br>「3日間に届いた24件を調べると、実際に状態が変わったのは4件だった。」 | **通知は時間ではなく状態変化で送る**<br>「前回と同じ状態なら通常は通知しない。ただし、長時間変化がないこと自体が異常になる作業では、状態変化とは別に期限超過の条件を置く。」 |
 
 ## Start here in English
 
@@ -11,6 +25,10 @@ You can start with **one AI assistant** that can edit files. The wiki itself use
 Read [Nine months of building a wiki with AI](./docs/nine-months.en.md) for the story, or use the [guide to choosing components](./docs/components.md) to decide what you can skip. To get started, open your copy of this folder in your AI assistant and give it the [setup guide](./_starter/SETUP-AGENT.md) with this request.
 
 > Set up a personal wiki for me in this repository.
+
+In the bundled [Hello Wiki exercise](./_starter/examples/hello-wiki/README.md), one fictional source reports 18 notifications, only three of which needed attention. A second reports 24 notifications and only four actual changes. The sample concept note links both sources and suggests notifying people when work changes state, with a separate alert for overdue work.
+
+You can add as many editors as you need and give them the same wiki permissions. The author used three.
 
 The repository's AI instructions point to the setup guide. The assistant should ask in your language and wait for your reply before changing files. You can choose whether setup creates a local Git commit.
 
@@ -60,7 +78,7 @@ flowchart LR
   private["🔒 別 Vault<br/>クラウド AI に見せない領域"] -.-x vault
 ```
 
-- **編纂者 AI** は3つまで対等。どれで作業しても同じフォルダを git 経由で更新する
+- **編纂者 AI** はいくつでも対等。同じフォルダを Git 経由で更新する。作者は Claude Code、Codex、Cursor の3つを使っていた
 - **寄稿者 AI** は `00_inbox/` に置くだけ。次のコンパイルで編纂者が統合する
 - **見せてはいけない資料**は別 Vault に物理分離する。ルールではなく構造で守る
 
@@ -76,30 +94,7 @@ flowchart LR
 
 AI 1つ・手動で始める人も、書き込み権限の違う AI を使う人も、必要になった道具だけ足せます。[Wiki の部品の選び方](./docs/components.md)・[AI 別のスキルと作った経緯](./docs/skills.md)
 
-## 5分でセットアップを始める
-
-```mermaid
-flowchart LR
-  T["Use this template<br/>（または ZIP を解凍）<br/>Private 推奨"] --> C["clone して<br/>好きな場所に置く"]
-  C --> P["使っている AI でそのフォルダ自体を開き<br/>下の 1 行を貼る"]
-  P --> Q["AI が 8 つ質問<br/>置き場所 / 呼び名 / 使う AI / 投函口<br/>Git / 見せない資料 / 自動 commit / 自動 push"]
-  Q --> S["setup.sh<br/>プレースホルダ置換 + ハーネス配置"]
-  S --> V["profile.md を埋める<br/>柱を 1 つ決める"]
-  V --> H["Hello Wiki（ネット不要）<br/>架空の素材 2 件 → 概念ノート 1 件"]
-  H --> OK["lint errors=0<br/>新しいタスクでスキルが見えれば完了"]
-```
-
-1. このリポジトリを **「Use this template」** で自分のリポジトリにする。日記や仕事のメモを入れるなら、GitHub の公開範囲は **Private（非公開）推奨**（GitHub を使わないなら zip で落として展開してもよい）
-2. 好きな場所に clone する（例: `~/wiki/`）
-3. 使っている AI エージェント（Codex / Claude Code / Cursor）で、**そのフォルダ自体を開いて**、次の1行を貼る:
-
-```
-_starter/SETUP-AGENT.md を読んで、その手順どおりに私の環境に合わせてこの Vault を初期化して。
-```
-
-4. AI が8つほど質問してくるので答える。あとは AI が埋める
-5. 初期化が終わったら新しい AI タスクを開き、`INDEX.md` と `50_meta/profile.md` を読めること、Wiki 用スキルが見えることを確認する
-6. Obsidian でそのフォルダを Vault として開く
+## AI ごとの始め方
 
 ### Codexで始める場合
 
@@ -241,6 +236,7 @@ Codexのrepo-localスキルはリポジトリのルートを自動検出する�
 |---|---|---|
 | 編纂者 | Claude Code / Codex / Cursor | `20_concepts/` 直接編集、差分コンパイル、commit / tag / push |
 | 寄稿者 | ChatGPT web / Gemini / ローカル LLM / 常駐 bot | `00_inbox/` に投函するだけ |
+| 寄稿者（クラウドの秘書型） | アプリのコネクタでファイルにアクセスする AI / GitHub の写しを読む AI | コネクタに書き込み権限があれば `00_inbox/` に投函できる。GitHub の写しを読む型は、投函用の文案を返す |
 | 人間 | 本人 | 全部。実際は「投げる・味見する・決める」の3つ |
 
 ### 依存

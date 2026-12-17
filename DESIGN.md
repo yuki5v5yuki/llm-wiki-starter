@@ -86,10 +86,10 @@ AI は毎セッション記憶を失う。だから**最初に読むファイル
 | ロール | 誰 | できること |
 |---|---|---|
 | **編纂者** | Claude Code / Codex / Cursor（Vault を直接読み書きできる AI） | `20_concepts/` 直接編集、差分コンパイル、commit / tag / push |
-| **寄稿者** | ChatGPT web / Gemini / ローカル LLM / 常駐 bot | `00_inbox/` に投函するだけ |
+| **寄稿者** | ChatGPT web / Gemini / ローカル LLM / クラウドの秘書型 / 常駐 bot | `00_inbox/` に投函するだけ |
 | **人間** | 本人 | 全部。ただし実際は「素材を投げる」「AI の出力を味見する」「方針を決める」の3つ |
 
-編纂者は**対等**にした。理由は §7-6。
+編纂者は何人いても**対等**。作者が使っていた編纂者は3つで、各利用者は必要な編纂者に同じ役割を割り当てられる。理由は §7-6。
 
 ---
 
@@ -131,7 +131,7 @@ lint / 健康診断（週次、読むだけ）    ← 規約違反・滞留・�
 |---|---|---|
 | `VAULT_PATH` | Vault の絶対パス | macOS の共有フォルダ（複数ユーザーから読める場所） |
 | `OWNER` | 本人の呼び名 | GitHub のハンドル |
-| 編纂者 | Vault を直接触る AI | Claude Code + Codex + Cursor の3つ |
+| 編纂者 | Vault を直接触る AI | 作者の運用では Claude Code、Codex、Cursor の3つ |
 | 投函口 | モバイルから URL を投げる場所 | Notion の軽量 DB（URL とチェックボックスだけ）。PC からは Obsidian Web Clipper |
 | Git リモート | あるか | GitHub private |
 | 別 Vault | クラウド AI に見せない領域 | あり（物理分離） |
