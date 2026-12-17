@@ -8,6 +8,26 @@
 2. ファイルを編集できる AI でそのフォルダ自体を開き、「`_starter/SETUP-AGENT.md` を読んで、このフォルダに私の Wiki を作って」と頼む。AI が設定を質問するので、答えてから作業を始めてもらう。
 3. 初期化後、新しい AI タスクで `INDEX.md` と `50_meta/profile.md`、使う Wiki スキルが見えるか確かめる。[Hello Wiki](./_starter/examples/hello-wiki/README.md) で練習し、同じフォルダを Obsidian で開く。
 
+### 5分でセットアップを始める
+
+```mermaid
+flowchart TD
+  T["Use this template<br/>→ clone（または ZIP）"] --> P["フォルダを AI で開く<br/>上の一文を貼る"]
+  P --> Q["AI が質問する<br/>必須8問・任意1問"]
+  Q --> R{"持ち主の答えが<br/>そろった？"}
+  R -->|いいえ| W["書き込まず応答を終え<br/>明示的な回答を待つ"]
+  W -.->|回答が届く| R
+  R -->|はい| S["Wiki と AI を設定<br/>profile とテーマを記入"]
+  S --> C{"自動コミット？"}
+  C -->|する| G["初期化の変更を<br/>コミット"]
+  C -->|しない| N["変更を<br/>未コミットで残す"]
+  G --> H["Hello Wiki を実行<br/>lint と検索で確認"]
+  N --> H
+  H --> J["結果に合わせて<br/>初回の日誌を書く"]
+```
+
+初回コミット後に送信するのは、持ち主が承認した非公開の同期先があり、自動 push を選んだ場合だけです。
+
 ### Hello Wiki の例
 
 同梱の架空の素材2件を読み比べて、両方にリンクした概念ノートを1件作ります。
@@ -30,7 +50,9 @@ In the bundled [Hello Wiki exercise](./_starter/examples/hello-wiki/README.md), 
 
 You can add as many editors as you need and give them the same wiki permissions. The author used three.
 
-The repository's AI instructions point to the setup guide. The assistant should ask in your language and wait for your reply before changing files. You can choose whether setup creates a local Git commit.
+Cloud-based assistants can also contribute. An assistant with connector write access can add a draft to `00_inbox/`. An assistant that reads a copy can give you a draft to add yourself.
+
+The repository's AI instructions point to the setup guide. The assistant should ask eight setup questions in your language, with an optional ninth, then end its turn and wait for your explicit reply before changing files or running setup. You can choose whether setup creates a local Git commit. Hello Wiki and the first journal follow that step.
 
 **[Japanese is the source](./docs/nine-months.md). English parts are translations.** The component guide, setup instructions, rules, and templates are in Japanese.
 
@@ -41,29 +63,33 @@ The repository's AI instructions point to the setup guide. The assistant should 
 素材を放り込む → AI が読み比べて「概念ノート」に編む → どの AI からも同じ記憶として参照できる。その全体がこれ。
 
 ```mermaid
-flowchart LR
+flowchart TB
   subgraph you["👤 あなた"]
-    phone["📱 スマホ / ブラウザ<br/>URL を投げるだけ"]
+    phone["📱 スマホやブラウザ<br/>URL を投函"]
     talk["💬 会話・依頼"]
   end
 
   subgraph vault["📁 Vault（このリポジトリ）"]
-    meta["INDEX / profile / rules<br/>AI が最初に読む地図"]
+    meta["INDEX / profile / rules<br/>AI が読む地図"]
     inbox["00_inbox<br/>投函口・未分類"]
-    sources["10_sources<br/>生素材（原文のまま）"]
+    sources["10_sources<br/>素材の原文"]
     concepts["20_concepts<br/>概念ノート ★心臓"]
-    journal["journal<br/>作業日誌 + AI の気づき"]
-    skills[".agents/skills<br/>Codex 用スキル 4 本（同梱）"]
+    journal["journal<br/>日誌と気づき"]
+    skills[".agents/skills<br/>Codex 用スキル 4 本"]
   end
 
   subgraph editors["🤖 編纂者 AI（Vault を直接読み書き）"]
     cc["Claude Code<br/>~/.claude のスキル"]
     cx["Codex<br/>Vault 内のスキルを自動発見"]
-    cu["Cursor<br/>AGENTS.md を自動読込"]
+    cu["Cursor<br/>AGENTS.md を読む"]
   end
 
   subgraph contrib["🗣 寄稿者 AI"]
-    gpt["ChatGPT web / Gemini / ローカル LLM"]
+    gpt["Web / ローカル AI"]
+    subgraph cloud["クラウドの秘書型"]
+      connector["連携先のファイルを扱う"]
+      copy["写しを読む"]
+    end
   end
 
   phone --> inbox
@@ -73,13 +99,15 @@ flowchart LR
   editors -->|ingest / compile / journal| vault
   meta -.->|毎セッション最初に読む| editors
   skills -.-> cx
-  gpt -->|Markdown を投函| inbox
-  vault <-->|commit 後に承認済みの同期先へ push| remote[("非公開 GitHub など<br/>任意")]
+  gpt -->|文案| talk
+  connector -->|書き込める場合は投函| inbox
+  copy -->|文案| talk
+  vault <-->|commit 後に承認済みの同期先へ push| remote[("非公開の同期先<br/>任意")]
   private["🔒 別 Vault<br/>クラウド AI に見せない領域"] -.-x vault
 ```
 
 - **編纂者 AI** はいくつでも対等。同じフォルダを Git 経由で更新する。作者は Claude Code、Codex、Cursor の3つを使っていた
-- **寄稿者 AI** は `00_inbox/` に置くだけ。次のコンパイルで編纂者が統合する
+- **寄稿者 AI** の文案は `00_inbox/` に集め、編纂者が統合する。連携先に書き込める型は直接投函でき、写しを読む型の文案は持ち主が投函する
 - **見せてはいけない資料**は別 Vault に物理分離する。ルールではなく構造で守る
 
 ## これは何？
@@ -226,7 +254,7 @@ flowchart TB
 | Claude Code | `CLAUDE.md` 断片、`rules/` 3本、スキル4本（wiki-journal / compile-wiki / wiki-ingest / wiki-pipeline） | `~/.claude/` |
 | Codex | スキル4本（wiki-ingest / compile-wiki / wiki-pipeline / wiki-journal）、週次健康診断 automation の例 | Vault内の `.agents/skills/`（グローバル連携は任意） |
 | Cursor | 追加なし（ルートの `AGENTS.md` を自動読込） | — |
-| その他の LLM | 寄稿者としての参加方法 | `_starter/harness/other-llm/` |
+| その他の LLM（クラウドの秘書型を含む） | 寄稿者としての参加方法 | `_starter/harness/other-llm/` |
 
 Codexのrepo-localスキルはリポジトリのルートを自動検出するため、絶対パスを保存しない。Claude Code用ハーネスと任意のCodexグローバル案内にだけ`{{VAULT_PATH}}`があり、`_starter/bin/setup.sh`がコピー時に置換する。通常のCodex利用ではホームフォルダを変更しない。
 
@@ -235,8 +263,8 @@ Codexのrepo-localスキルはリポジトリのルートを自動検出する�
 | ロール | 誰 | できること |
 |---|---|---|
 | 編纂者 | Claude Code / Codex / Cursor | `20_concepts/` 直接編集、差分コンパイル、commit / tag / push |
-| 寄稿者 | ChatGPT web / Gemini / ローカル LLM / 常駐 bot | `00_inbox/` に投函するだけ |
-| 寄稿者（クラウドの秘書型） | アプリのコネクタでファイルにアクセスする AI / GitHub の写しを読む AI | コネクタに書き込み権限があれば `00_inbox/` に投函できる。GitHub の写しを読む型は、投函用の文案を返す |
+| 寄稿者 | Web / ローカル AI など | `00_inbox/` に投函するか、持ち主に文案を返す |
+| 寄稿者（クラウドの秘書型） | 連携先のファイルを扱う AI / 写しを読む AI | 書き込み権限があれば `00_inbox/` に投函できる。写しを読む型は持ち主に文案を返す |
 | 人間 | 本人 | 全部。実際は「投げる・味見する・決める」の3つ |
 
 ### 依存
