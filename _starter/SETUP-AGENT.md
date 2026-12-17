@@ -164,17 +164,24 @@ python3 scripts/wiki-search.py "profile"      # 何かヒットすること
 python3 scripts/wiki-bench.py _starter/examples/wiki-bench/trials.tsv  # 架空データで前後の集計を確認
 ```
 
-続けて、最初のジャーナルを書く（`40_templates/journal-template.md`を使い、`10_sources/journal/YYYY-MM-DD_vault-init.md`）。内容は「何をしたか（この初期化）」「秘密を除く運用設定」「次にやること（Hello Wikiを試す）」。ローカルの絶対パスや、`RESTRICTED`の具体的な内容は書かない。新しいCodexタスクでは、先に`$wiki-journal --dry-run`でスキルが認識されることも確認する。
-
 `50_meta/decisions/` の架空の初例を確認する。投函口などで複数案から選んだ場合は、ひな形を使って本人の決定と理由を残せる。毎晩の処理と閲覧用のNotion連携は、必要になってから追加する。
 
-最後に、ネット不要のHello Wikiを行う:
+次に、ネット不要のHello Wikiを行う:
 
 ```text
 _starter/examples/hello-wiki/README.md を読み、ネット接続とpushを使わずにHello Wikiを最後まで実行して。
 ```
 
 同梱した架空の2素材から概念ノート1本を作り、lintと検索で確認する。これは煙テストなので、通常のcompileと違ってINDEX、changelog、commit、tagは更新しない。外部サイトの状態やログインに左右されないため、これを最初の成功判定にする。本物のURL取り込みは、その後に必要なサービスだけ接続して試す。
+
+### 初回の日誌 / First journal
+
+Hello Wikiの結果を確認してから、`40_templates/journal-template.md` を使って `10_sources/journal/YYYY-MM-DD_vault-init.md` を書く。初期化で行ったことと秘密を除いた運用設定を記録し、ローカルの絶対パスや `RESTRICTED` の具体的な内容は書かない。新しいCodexタスクでは、日誌を書く前に `$wiki-journal --dry-run` でスキルが認識されることも確認する。
+
+- **完了**：合格条件を確認できたら、本文に「Hello Wikiを実行し、lintと検索で確認した」と記録する。日誌を先に書いていた場合も、次の作業欄のHello Wikiだけを取り除き、併記した未完了の作業（例：「最初の自分のノートを書く」）は残す。
+- **未実施・途中**：完了扱いにせず、次の作業欄に「Hello Wikiを試す」か、残っている作業（例：「Hello Wikiの検索を確認する」）を書く。
+
+Write or update the first journal after checking the outcome of Hello Wiki. If the exercise passed, record it under “What I did” and remove only the finished Hello Wiki item from “Next steps.” Keep other pending work, such as “Write my first real note.” If the exercise was skipped or is unfinished, keep the specific next step, such as “Run Hello Wiki” or “Verify the Hello Wiki search.” Use these rules for manual setup too.
 
 ---
 
@@ -193,4 +200,4 @@ _starter/examples/hello-wiki/README.md を読み、ネット接続とpushを使�
 4. 同梱済みの`00_inbox/urls.md`を投函口として確認する
 5. 自動コミットを選んだ場合だけ、Gitで初期化して今回のパスをステージし、名前を検査してコミットする。push するのは承認済みの同期先があり、設定で選んだ場合だけ。自動コミットを選ばなければ確認だけ行い、変更を未ステージ・未コミットで残す
 6. 新しいCodexタスクでAGENTSと4スキルを確認する
-7. Hello Wikiを実行し、lintが`errors=0`、検索が1件以上なら完了
+7. Step 7に沿ってHello Wikiを実行し、lintと検索で結果を確かめる。その結果に合わせて初回の日誌を書き、すでに日誌があれば更新する（「初回の日誌 / First journal」と同じ扱い）
