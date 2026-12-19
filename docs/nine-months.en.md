@@ -90,6 +90,7 @@ Numbers and failures alone do not show what happened in what order. Here, month 
 - I started using Claude Code and Codex side by side. On 5/3 I made a skill (ask-both) that sends the same question to both and compares them. Now that agents can consult each other directly, I no longer use it on its own.
 - On 5/5 I ran a convention check (lint) for the first time and got 9,377 violations. Most were cases where the conventions did not match reality. I fitted the conventions to reality, which brought it down to 236, and fixed the 29 real violations.
 - On 5/16 I asked, "Have you ingested that memo yet?" The AI said "not yet." I had it fix the ingestion procedure. After fixing and running it, it turned out the memo had been ingested in the previous run.
+- On 5/18 I set up a log for cases where search missed something. I had yet to record any real cases there.
 - On 5/24 I tried to have an AI tidy up its own settings files, and its own safety rules would not let it write them. The AI got as far as proposing changes; applying them was manual.
 - As of 5/17 there were 121 concept notes and 6,325 pieces of material. Only the AI pillar stood out.
 
@@ -97,7 +98,7 @@ Numbers and failures alone do not show what happened in what order. Here, month 
 
 - I hardly changed the system, and ran ingest and compile (weaving material into concept notes) almost every day.
 - On 6/16 I brought it up myself: "Is it time to go back to vector search?" When I had the AI take apart April's removal, what had been heavy was the combination of the local AI and the resident bot. Vector search itself had worked fine.
-- I still did not go back. On 6/18 I decided to collect "cases search failed to find" in one place, and to add lighter search methods first.
+- I held off on bringing it back. On 6/18 I decided again to collect real cases in the log I had set up in May before changing the search. If the cases showed a need, I would start with lighter search methods.
 - On 6/10, the previous day's compile was left on a working branch and had not made it into main. The next run picked it up again. The same kind of drift would come back many times after that.
 
 ### July — The table of contents had grown to 305 KB
