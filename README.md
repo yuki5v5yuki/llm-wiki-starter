@@ -130,6 +130,8 @@ flowchart TB
 
 運用して初めて分かったことや、試して見直したことをまとめた読み物です。[LLM に Wiki を育てさせて9か月](./docs/nine-months.md)
 
+困っている症状から、実例と自分の Wiki の点検方法を探せます。[LLM Wiki 失敗事例集](./docs/failures/README.md)
+
 AI 1つ・手動で始める人も、書き込み権限の違う AI を使う人も、必要になった道具だけ足せます。[Wiki の部品の選び方](./docs/components.md)・[AI 別のスキルと作った経緯](./docs/skills.md)
 
 ## AI ごとの始め方
