@@ -92,11 +92,13 @@ bash _starter/bin/setup.sh --vault "<VAULT_PATH>" --owner "<OWNER>" --agents cod
 1. **`50_meta/profile.md`** — Step 1 の答えを使って空欄を埋める。全部埋めなくてよい。「AI に毎回説明するのが面倒な前提」から順に。技術レベルは必ず書く
    - `## Wiki 運用設定`には `投函口`、`自動コミット`、`自動 push`、`同期先` を書く。既定は `inbox-file`、`する`、`しない`、`未設定`
 2. **`50_meta/glossary.md`** — ユーザーが会話で使った固有の呼び名があれば足す。無ければ空のままでよい
-3. **`INDEX.md` と `20_concepts/INDEX.md`** — 最初の柱を1つ決めて `<最初の柱>` を書き換える（例: `ai/`）。ユーザーの関心が分からなければ聞く
+3. **最初の柱** — 既定は `getting-started`。持ち主の希望で名前を変える場合は `20_concepts/getting-started/` を移し、柱の目次の見出しと、ルートと概念全体の目次にある入口を合わせて直す
 4. **`RESTRICTED` が「ある」場合** — この Vault の外に別フォルダを作る（例: `~/Vault-private/`）ことを提案し、`50_meta/profile.md` の「境界」にそのパスと「この Vault から参照しない」旨を書く。**別フォルダの中身をこの手順で触らない**
 5. **`.gitignore`** — 秘密ファイルの除外が入っていることを確認（既定で `.env` `.secrets/` `*token*.json` を除外済み）
 
 ---
+
+自走の指針の聞き取りとフックの登録は任意。長い作業を任せたい持ち主には [自走の指針](../50_meta/autonomy-rules.md) を案内する。[安全装置](autonomy-guard/README.md) は別の手順で、持ち主が明示的に同意してから使う。
 
 ## Step 4: エージェント側の仕上げ
 
@@ -178,7 +180,7 @@ python3 scripts/wiki-bench.py _starter/examples/wiki-bench/trials.tsv  # 架空�
 _starter/examples/hello-wiki/README.md を読み、ネット接続とpushを使わずにHello Wikiを最後まで実行して。
 ```
 
-同梱した架空の2素材から概念ノート1本を作り、lintと検索で確認する。これは煙テストなので、通常のcompileと違ってINDEX、changelog、commit、tagは更新しない。外部サイトの状態やログインに左右されないため、これを最初の成功判定にする。本物のURL取り込みは、その後に必要なサービスだけ接続して試す。
+同梱した架空の2素材から概念ノート1本を作り、lintと検索で確認する。柱の目次に登録してルートからたどれるかも確かめる。この練習では changelog、commit、tag は省く。外部サイトの状態やログインに左右されないため、これを最初の成功判定にする。本物のURL取り込みは、その後に必要なサービスだけ接続して試す。
 
 ### 初回の日誌 / First journal
 
@@ -202,7 +204,7 @@ Write or update the first journal after checking the outcome of Hello Wiki. If t
 
 1. `_starter/bin/setup.sh --vault <パス> --owner <名前> --agents <使う AI>` を実行
 2. `50_meta/profile.md` を埋める
-3. `INDEX.md` の柱を決める
+3. 最初の柱は `getting-started`。変える場合は Step 3 の手順で両方の目次を合わせる
 4. 同梱済みの`00_inbox/urls.md`を投函口として確認する
 5. 自動コミットを選んだ場合だけ、Gitで初期化して今回のパスをステージし、名前を検査してコミットする。push するのは承認済みの同期先があり、設定で選んだ場合だけ。自動コミットを選ばなければ確認だけ行い、変更を未ステージ・未コミットで残す
 6. 新しいCodexタスクでAGENTSと4スキルを確認する

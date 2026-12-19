@@ -74,7 +74,7 @@ LAST_TAG=$(git tag -l 'compile-*' --sort=-creatordate | head -1)
 - 冒頭の「今の答え」を更新し、古い結論は日付と出典を添えて「経緯」へ移す
 - 矛盾は一方を消さず`> [!warning]`で併記する
 - 統合済みinboxは`status: compiled`と`compiled_to:`を記録し、`99_archive/inbox-compiled/`へ移す
-- 新規ノートまたは大きな構造変更がある場合だけ`INDEX.md`と`20_concepts/INDEX.md`を更新する
+- 新規ノートを `python3 scripts/wiki-index.py <ノートのパス>` で柱の目次に登録する。柱の増減時だけルートと概念全体の目次の入口を更新する
 - `50_meta/changelog.md`の表の先頭へ1行追記する。ルートINDEXの「最近の更新」には書かない
 
 ## 4. 検証、コミット、タグ

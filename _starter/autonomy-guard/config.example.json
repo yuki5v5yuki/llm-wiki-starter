@@ -1,0 +1,7 @@
+{
+  "enabled": false,
+  "report_minutes": 30,
+  "report_output": 40000,
+  "stop_idle_minutes": 90,
+  "stop_output": 160000
+}

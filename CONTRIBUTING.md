@@ -51,7 +51,7 @@ updated_at: 2026-09-04
 1. 前回コンパイルタグ (compile-YYYYMMDD-HHMMSS) 以降の差分を検出
 2. 10_sources/ と 00_inbox/ の新規/更新ファイルを読む（制御用の `00_inbox/urls.md` は除外）
 3. 関連する 20_concepts/ を特定し、「今の答え」と「経緯」を更新
-4. INDEX.md（新規ノートがある場合）と 50_meta/changelog.md を更新
+4. 新規ノートを柱の目次に登録し、50_meta/changelog.md を更新（[目次の手順](50_meta/wiki-rules.md#目次を更新するとき)）
 5. 既存のステージに他の作業がないことを確認し、今回のパスだけ git add して python3 scripts/wiki-paths.py check
 6. git commit + 概念ノートを変更した場合は新しい compile タグ
 7. 承認済みの非公開リモートへ同期する設定なら python3 scripts/wiki-paths.py check --ref HEAD を通し、対象ブランチと今回のタグだけを push
@@ -138,7 +138,7 @@ updated_at: 2026-09-04
 
 ## Wiki 構造の概要
 
-詳細は [[INDEX.md]] を参照。
+入口は [[INDEX.md]]、長く任されたときの約束は [自走の指針](50_meta/autonomy-rules.md) を参照。
 
 - `00_inbox/` — 未分類の待避所（ここに書く）
 - `10_sources/` — 生素材

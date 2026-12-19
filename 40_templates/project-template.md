@@ -8,6 +8,8 @@ updated_by: {{agent}}
 updated_at: {{date}}
 ---
 
+<!-- 新規プロジェクトは 30_projects/INDEX.md へ登録する。 -->
+
 # プロジェクト名
 
 概要説明（目的・背景を2-3行）。

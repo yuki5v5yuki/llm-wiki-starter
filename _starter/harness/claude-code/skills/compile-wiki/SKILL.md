@@ -106,8 +106,8 @@ fi
 
 ### Phase 4: INDEX と changelog
 
-1. 新規作成したノートがあれば、該当する柱の `INDEX.md`（`20_concepts/INDEX.md` とルートの `INDEX.md`）に追記する
-2. `50_meta/changelog.md` の表の先頭に更新記録を1行追記する（**ルート `INDEX.md` の「最近の更新」には書かない**）
+1. 新規ノートを `python3 scripts/wiki-index.py <ノートのパス>` で柱の目次に登録する。柱の増減時だけルートと概念全体の目次の入口を更新する
+2. `50_meta/changelog.md` の表の先頭に更新記録を1行追記する（ルートの目次は柱の入口に使う）
 
 ### Phase 5: コンパイル記録
 

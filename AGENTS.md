@@ -44,6 +44,7 @@ For first-time setup of a fresh copy, follow the [setup guide](_starter/SETUP-AG
 4. [`50_meta/glossary.md`](./50_meta/glossary.md) — 独自用語の辞書
 5. [`50_meta/wiki-rules.md`](./50_meta/wiki-rules.md) — ノートの書き方・更新ルール
 6. [`CONTRIBUTING.md`](./CONTRIBUTING.md) — 書き込みプロトコル
+7. 長く任されたときは [自走の指針](50_meta/autonomy-rules.md) — 本人が決めた判断と停止の線
 
 運用の決定を変える前に [決定記録（ADR）](./50_meta/decisions/README.md) で理由と見直す条件を確認する。
 
@@ -89,6 +90,7 @@ frontmatter の `updated_by:` に `claude-code` / `codex` / `cursor` のいず�
 
 ### 3. 新しい情報を記録したい場合
 
+- 新しい概念ノートやプロジェクトは[該当する目次に登録](50_meta/wiki-rules.md#目次を更新するとき)
 - 作業ログ → `10_sources/journal/YYYY-MM-DD_<slug>.md` に日誌形式で書く（雛形: `40_templates/journal-template.md`）
 - 記事スクラップ → `10_sources/articles/`（取り込みスキルが管理するので、手動投下は原則不要）
 - 未分類の着想 → `00_inbox/`
@@ -100,7 +102,7 @@ frontmatter の `updated_by:` に `claude-code` / `codex` / `cursor` のいず�
 方針は **agentic search**（Wiki ファースト）。索引も常駐プロセスも使わない:
 
 1. `INDEX.md` で全体地図を見る
-2. 関連しそうな `20_concepts/` を直接読む
+2. 関連する柱の目次から概念ノートを読む。プロジェクトは `30_projects/INDEX.md` からたどる
 3. 必要なら `10_sources/` まで掘る
 4. それでも足りなければ Web / 外部知識へフォールバック
 

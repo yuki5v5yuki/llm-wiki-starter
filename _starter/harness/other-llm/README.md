@@ -4,7 +4,7 @@ ChatGPT web、Gemini、ローカル LLM などは寄稿者として参加する�
 
 ## 読ませる
 
-会話の最初に、Vault の `INDEX.md` と `50_meta/profile.md` から、依頼に必要で共有できる範囲を渡す。
+会話の最初に、Vault の `INDEX.md`、関係する柱の目次、`50_meta/profile.md` から、依頼に必要で共有できる範囲を渡す。長く任せるときは `50_meta/autonomy-rules.md` の共有できる指針も伝える。
 
 ## 書かせる
 

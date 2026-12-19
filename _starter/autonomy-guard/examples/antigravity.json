@@ -1,0 +1,35 @@
+{
+  "wiki-autonomy-guard": {
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "\"/example/bin/python3\" \"/example/wiki/_starter/autonomy-guard/guard.py\" --agent antigravity",
+        "timeout": 5
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"/example/bin/python3\" \"/example/wiki/_starter/autonomy-guard/guard.py\" --agent antigravity",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"/example/bin/python3\" \"/example/wiki/_starter/autonomy-guard/guard.py\" --agent antigravity",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -350,7 +350,7 @@ say
 if [ "$OUTPUT_LANG" = en ]; then
   say "== 3. Next steps =="
   say "  - Fill in 50_meta/profile.md, including coding experience."
-  say "  - Choose the first topic in INDEX.md and 20_concepts/INDEX.md."
+  say "  - Keep getting-started or rename the topic folder and update both index links."
   say "  - Check the inbox for links (default: 00_inbox/urls.md)."
   say "  - Review changes with git status --short."
   case "$AUTO_COMMIT" in
@@ -367,7 +367,7 @@ if [ "$OUTPUT_LANG" = en ]; then
 else
   say "== 3. 次にやること =="
   say "  - 50_meta/profile.md を埋める（技術レベルは必ず）"
-  say "  - INDEX.md と 20_concepts/INDEX.md の <最初の柱> を決める"
+  say "  - 最初の柱は getting-started。名前を変える場合は柱のフォルダと両方の目次の入口をそろえる"
   say "  - 同梱済みの投函口を確認する（既定: 00_inbox/urls.md）"
   say "  - git status --short で変更を確認する"
   case "$AUTO_COMMIT" in

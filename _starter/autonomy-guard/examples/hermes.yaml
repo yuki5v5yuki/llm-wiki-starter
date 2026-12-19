@@ -1,0 +1,10 @@
+hooks:
+  pre_llm_call:
+    - command: '"/example/bin/python3" "/example/wiki/_starter/autonomy-guard/guard.py" --agent hermes'
+      timeout: 5
+  pre_tool_call:
+    - command: '"/example/bin/python3" "/example/wiki/_starter/autonomy-guard/guard.py" --agent hermes'
+      timeout: 5
+  post_tool_call:
+    - command: '"/example/bin/python3" "/example/wiki/_starter/autonomy-guard/guard.py" --agent hermes'
+      timeout: 5

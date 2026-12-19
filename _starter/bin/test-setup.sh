@@ -57,6 +57,31 @@ run_setup normal --owner "Test Owner" --agents codex >/dev/null
 pipeline_count="$(find "$TEST_ROOT/normal/vault/.agents/skills" -type d -name wiki-pipeline | wc -l | tr -d ' ')"
 [ "$pipeline_count" = 1 ] || fail "再実行で wiki-pipeline が複製されました"
 
+# 初期化した Vault で既存の柱に練習ノートを登録し、入口をたどる。
+(
+  cd "$TEST_ROOT/normal/vault"
+  cp INDEX.md "$TEST_ROOT/top-index.before"
+  cp 20_concepts/INDEX.md "$TEST_ROOT/concept-index.before"
+  note=20_concepts/getting-started/state-change-notifications.md
+  cp _starter/examples/hello-wiki/sources/*.md 10_sources/articles/
+  cp _starter/examples/hello-wiki/expected/state-change-notifications.md "$note"
+  python3 scripts/wiki-index.py "$note" >/dev/null
+  cp 20_concepts/getting-started/INDEX.md "$TEST_ROOT/topic-index.before"
+  python3 scripts/wiki-index.py "$note" >/dev/null
+  cmp 20_concepts/getting-started/INDEX.md "$TEST_ROOT/topic-index.before"
+  assert_contains INDEX.md '(20_concepts/getting-started/INDEX.md)'
+  assert_contains 20_concepts/getting-started/INDEX.md '(state-change-notifications.md)'
+  mkdir -p 30_projects/sample
+  printf '# Sample\n' > 30_projects/sample/README.md
+  python3 scripts/wiki-index.py 30_projects/sample/README.md >/dev/null
+  assert_contains INDEX.md '30_projects/INDEX.md'
+  assert_contains 30_projects/INDEX.md '(sample/README.md)'
+  cmp INDEX.md "$TEST_ROOT/top-index.before"
+  cmp 20_concepts/INDEX.md "$TEST_ROOT/concept-index.before"
+)
+assert_not_path "$TEST_ROOT/normal/user-home/.wiki-autonomy-guard"
+assert_not_path "$TEST_ROOT/normal/user-home/.claude/settings.json"
+
 # 既存のグローバルAGENTSが無い初回でも、警告なしで作成できる。
 make_fixture fresh-global
 if ! fresh_output="$(run_setup fresh-global --owner Tester --agents codex --codex-global 2>&1)"; then

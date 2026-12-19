@@ -21,6 +21,7 @@ updated_at: 2026-09-04
 5. [[50_meta/project-handoff.md]] — プロジェクト引き継ぎプロトコル
 6. [[CONTRIBUTING.md]] — 知見のフィードバック方法
 7. [[AGENTS.md]] — 編纂者 / 寄稿者の権限モデル（Codex / Cursor / その他 LLM 向け入口）
+8. [自走の指針](50_meta/autonomy-rules.md) — 長い作業を任せるときの判断と停止の目安
 
 ---
 
@@ -32,27 +33,13 @@ updated_at: 2026-09-04
 ### 📦 10_sources/ (RAW LAYER)
 生素材の保管庫。原文のまま保存。→ [[10_sources/INDEX.md]]
 
-| フォルダ | 内容 |
-|---------|------|
-| `articles/` | 記事・SNS 投稿・動画文字起こしのスクラップ |
-| `videos/` | 動画（articles と分けたい場合） |
-| `news/` | ニュース原文 |
-| `chats/` | AI との会話ログ |
-| `journal/` | 作業日誌 `YYYY-MM-DD_<slug>.md` |
-
 ### 🧠 20_concepts/ (COMPILED LAYER) ★心臓★
 LLM が編む概念ノート。複数ソースを統合した知識。→ [[20_concepts/INDEX.md]]
 
-| 柱 | 状態 | 内容 |
-|----|------|------|
-| `<最初の柱>/` | アクティブ | （柱を1つ決めて書く。例: `ai/` — tools / models / techniques / workflows / news） |
+- [getting-started](20_concepts/getting-started/INDEX.md) — 最初のテーマ
 
 ### 🔧 30_projects/
 進行中のプロジェクト。→ [[30_projects/INDEX.md]]
-
-| プロジェクト | 状態 | 内容 |
-|-------------|------|------|
-| （まだ無い） | | |
 
 ### ⚙️ 50_meta/
 Wiki 運用のメタ情報。
@@ -73,6 +60,6 @@ Wiki 運用のメタ情報。
 
 ---
 
-## 最近の更新
+## 目次に足すとき
 
-更新ログは [[50_meta/changelog.md]] を見る。ここには書かない。
+概念ノートは柱の目次、プロジェクトは [プロジェクト目次](30_projects/INDEX.md) に登録する。ここを変えるのは柱やフォルダの入口が増減するとき。手順は [Wiki ルール](50_meta/wiki-rules.md#目次を更新するとき) を参照。

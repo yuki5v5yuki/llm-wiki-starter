@@ -15,7 +15,7 @@ updated_at: 2026-09-04
 
 | 柱 | 状態 | 内容 |
 |----|------|------|
-| `<最初の柱>/` | アクティブ | （例: `ai/` なら tools / models / techniques / workflows / news のサブフォルダ） |
+| [getting-started](getting-started/INDEX.md) | アクティブ | 最初のテーマ。例として `ai/` にするならツール・モデル・使い方などを置ける |
 
 ## ノートの条件
 

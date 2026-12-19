@@ -9,6 +9,8 @@ updated_by: {{agent}}
 updated_at: {{date}}
 ---
 
+<!-- 新規ノートは柱の INDEX.md へ登録する。 -->
+
 # タイトル
 
 ## 今の答え
