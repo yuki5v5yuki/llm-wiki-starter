@@ -28,18 +28,18 @@ updated_at: 2026-09-04
 ## カテゴリ別ナビゲーション
 
 ### 📥 00_inbox/
-分類前の待避所。ここに入ったものは分類するか、アーカイブする。→ [[00_inbox/INDEX.md]]
+分類前の待避所。ここに入ったものは分類するか、アーカイブする。→ [目次](00_inbox/INDEX.md)
 
 ### 📦 10_sources/ (RAW LAYER)
-生素材の保管庫。原文のまま保存。→ [[10_sources/INDEX.md]]
+生素材の保管庫。原文のまま保存。→ [目次](10_sources/INDEX.md)
 
 ### 🧠 20_concepts/ (COMPILED LAYER) ★心臓★
-LLM が編む概念ノート。複数ソースを統合した知識。→ [[20_concepts/INDEX.md]]
+LLM が編む概念ノート。複数ソースを統合した知識。→ [目次](20_concepts/INDEX.md)
 
 - [getting-started](20_concepts/getting-started/INDEX.md) — 最初のテーマ
 
 ### 🔧 30_projects/
-進行中のプロジェクト。→ [[30_projects/INDEX.md]]
+進行中のプロジェクト。→ [目次](30_projects/INDEX.md)
 
 ### ⚙️ 50_meta/
 Wiki 運用のメタ情報。
@@ -56,7 +56,7 @@ Wiki 運用のメタ情報。
 | `retrieval-failures.md` | 検索で取り切れなかったケースのログ（RAG 導入判断の材料） |
 
 ### 📁 99_archive/
-終了したプロジェクト・不要になったノートの保管先。→ [[99_archive/INDEX.md]]
+終了したプロジェクト・不要になったノートの保管先。→ [目次](99_archive/INDEX.md)
 
 ---
 
