@@ -4,6 +4,12 @@
 
 ## はじめ方
 
+- 自分で持ち出せる形で保存し、元の資料とまとめを分けて出典を残す。
+- 短い目次を1つ、集めた資料を入れる受付箱も1つにする。
+- 運用を決めたら、あとで見直せるよう理由を数行で残す。
+
+パソコンがない人や、AI がフォルダを編集できない人も、まず [自分の形を決める](./docs/your-own-shape.md) へ。スマホとチャットから始める方法、週1回の整理、手元だけに置く方法を選べます。以下の5分セットアップは、パソコンで対象のフォルダを直接編集できる AI を使う場合の流れです。
+
 1. この GitHub ページの **Use this template** で自分用のリポジトリを作り、パソコンにコピー（clone）する。日記や仕事のメモを入れるなら **Private（非公開）** を選ぶ。GitHub を使わないなら **Code → Download ZIP** で保存して展開する。
 2. ファイルを編集できる AI でそのフォルダ自体を開き、「`_starter/SETUP-AGENT.md` を読んで、このフォルダに私の Wiki を作って」と頼む。AI が設定を質問するので、答えてから作業を始めてもらう。
 3. 初期化後、新しい AI タスクで `INDEX.md` と `50_meta/profile.md`、使う Wiki スキルが見えるか確かめる。[Hello Wiki](./_starter/examples/hello-wiki/README.md) で練習し、同じフォルダを Obsidian で開く。
@@ -37,6 +43,8 @@ flowchart TD
 | 「1日の通知18件のうち、人が確認する必要があったのは完了2件と停止1件だけだった。」<br>「3日間に届いた24件を調べると、実際に状態が変わったのは4件だった。」 | **通知は時間ではなく状態変化で送る**<br>「前回と同じ状態なら通常は通知しない。ただし、長時間変化がないこと自体が異常になる作業では、状態変化とは別に期限超過の条件を置く。」 |
 
 ## Start here in English
+
+For a phone-only or manual setup, see [Choose your own setup (Japanese)](./docs/your-own-shape.md).
 
 This template helps you build a personal wiki that your AI assistants can share. Save an article or a note, then ask your AI to connect it to what you already know. It keeps the original and writes a **concept note** that brings together what different sources say about one topic. Any assistant you give access to the folder can pick up where the last one left off.
 
