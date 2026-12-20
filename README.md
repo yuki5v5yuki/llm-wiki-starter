@@ -170,6 +170,8 @@ AI を使わずに手で進めたい場合は `_starter/SETUP-AGENT.md` を自�
 
 ## 日々の使い方（初期化後）
 
+セットアップが終わったら、[普段の AI で Wiki を開き、調べものを次の AI に渡す](./docs/first-week.md) を試せます。Web チャットだけで始める手順もあります。
+
 ```mermaid
 flowchart LR
   A["① 投函<br/>URL を 1 か所に投げる<br/>（中身はまだ読まない）"] --> B["② $wiki-ingest<br/>本文・字幕・一次資料を取得<br/>→ 10_sources/"]
