@@ -12,6 +12,8 @@
 
 パソコンがない人や、AI がフォルダを編集できない人も、まず [自分の形を決める](./docs/your-own-shape.md) へ。スマホとチャットから始める方法、週1回の整理、手元だけに置く方法を選べます。以下の5分セットアップは、パソコンで対象のフォルダを直接編集できる AI を使う場合の流れです。
 
+まず1件、記事や曲を残してみるなら [気になったものを1件だけ保存する](./docs/first-capture.md) へ。感想は空欄のまま、あとで見返せます。
+
 1. この GitHub ページの **Use this template** で自分用のリポジトリを作り、パソコンにコピー（clone）する。日記や仕事のメモを入れるなら **Private（非公開）** を選ぶ。GitHub を使わないなら **Code → Download ZIP** で保存して展開する。
 2. ファイルを編集できる AI でそのフォルダ自体を開き、「`_starter/SETUP-AGENT.md` を読んで、このフォルダに私の Wiki を作って」と頼む。AI が設定を質問するので、答えてから作業を始めてもらう。
 3. 初期化後、新しい AI タスクで `INDEX.md` と `50_meta/profile.md`、使う Wiki スキルが見えるか確かめる。[Hello Wiki](./_starter/examples/hello-wiki/README.md) で練習し、同じフォルダを Obsidian で開く。

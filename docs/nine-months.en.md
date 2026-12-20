@@ -49,6 +49,8 @@ I decided only four things.
 
 I decided nothing else. Everything I did not decide became a problem later. Nine months on, not one of these four has changed.
 
+Looking back, I think I started by collecting things I liked and news, creative works, and music that caught my attention. Gathering them helped me get a sense of my tastes before I put much into my own words. Had I always liked something, or was I drawn to it now? I think I worked out where those things fit for me later, as I looked back through what I had collected.
+
 ---
 
 ## 3. Nine months in numbers
@@ -266,6 +268,8 @@ In the second half I extended this idea beyond the wiki. Every Saturday an AI ch
 ## 6. My current setup (no need to copy it)
 
 I am writing this as an example of how far I took it as a hobby. As I said in §0, it did not grow because the goal needed it. It grew because playing with AI is fun. It leans too much on my personal taste, my subscriptions and how many PCs I have, so it is not something to copy as is.
+
+These days, when something catches my attention, I save it with Obsidian Web Clipper or share it to Notion from my phone.
 
 - **Nightly automatic ingest and compile**: at 23:00, bookmarks from X, YouTube and the web, notes left by other AIs, and bubble notes are ingested, and the run goes straight on to compiling concept notes. Around May I started running ingest and compile back to back as one procedure (before that I called them separately). From the end of November that became a nightly automatic job
 - **Copies in the cloud**: everything on GitHub. On Notion, only the knowledge layer such as concept notes, copied one way every 15 minutes. The Notion side is **read-only**; writing happens only through the inboxes. This is so the cloud never gets ahead and needs "writing back." If I ever want the cloud to be the source, it is built so that reversing the direction of the copy is all it takes. There is also a separate copy for my phone's voice assistant to read
