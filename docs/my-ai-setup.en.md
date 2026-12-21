@@ -68,9 +68,24 @@ When I put Ada, Fuchikoma, and Tachikoma together in Slack in October, all three
 
 The December 16 diagram counted nine Orca bots. On the 21st I found nine registered on the Mac and two on the OMEN. Beluga and Kraken were the additions. The diagram shows the representative ones. Ray is trying Codex (Astra) after using Claude Code. Drift is also part of my trial to see whether to keep Google AI Pro. My next ChatGPT and Claude plans are still under consideration, so I treat today's model choices and future subscriptions separately.
 
+<a id="why-it-changed"></a>
+
+## How I got to spend less time retelling the backstory
+
+In [section 8 of Nine Months](nine-months.en.md#8-what-changed-on-my-side), I wrote about what I noticed when switching AIs: we could pick up the conversation from the background in the wiki. I learned what to save, who should read it next, and where I still needed to make a decision by seeing where things broke.
+
+| When | What went wrong and what changed | What I can skip and what I decide |
+|---|---|---|
+| July 24 | We reached a conclusion in a chat, but it disappeared from the work log. The third time I pointed out a missing entry, I made a rule to write the journal as soon as we reached a conclusion. [How the journal changed](nine-months.en.md#5-2-the-journal-is-a-mirror-not-a-record) | If the entry is there, I can send the next AI to the journal instead of reconstructing the chat. I still check that the record matches my decision when it matters. |
+| November 27 | During a shopping conversation, the AI found a candidate on the list of things I had marked as still to buy the previous month. [The shopping example (Japanese)](first-question.md#前の説明を引き継げた実例) | I could go straight to comparing options without restating what I needed. I chose what to buy and placed the order. |
+| December 10 | In the separate list of automatic suggestions, 46 of 50 had been replaced without being read. I moved the results to the chat I open first in the morning. [Failure report F-015 (Japanese)](failures/f-015-unread-patrol-proposals.md) | I can see the suggestions without opening a separate list. I still decide what to act on. I have not measured how often I take up a suggestion since the change. |
+| December 16 | I passed an answer to another chat on its own, and it was taken as the answer to a different question. In the next handoff I passed the question and its answer together. [The material we updated afterward (Japanese)](skills.md) | The next editor can see which question the answer belongs to. If there is still more than one way to read it, the editor checks with me. |
+
+The 46 of 50 counts unread suggestions before moving them. I have no before-and-after count for repeated explanations, follow-up clarifications, or missed journal entries.
+
 <a id="examples"></a>
 
 ## Two routes I actually used
 
 - **December 20, moving the README invitation.** I asked Ray in Orca on the Mac. Otter changed the working copy, then applied the edit to the public version. Ray checked that the invitation to ask one question was the first link on the public page and that it opened the Japanese prompt, then reported back. [The public change](https://github.com/yuki5v5yuki/llm-wiki-starter/commit/323a6d72c10b2a18d2d09ae3d00f644fee40f898)
-- **December 21, trying a different groove for a song.** I said the previous draft kept me nodding my head the same way throughout. Ray on the Mac asked Nautilus for drafts with different rhythms. Nautilus ran ACE Music v1 Flash on the OMEN's GPU. The audio came back to the Mac, where Ray checked the files and matched the listening levels. My listening notes and Ray's picks went into the wiki log separately.
+- **December 21, trying a different groove for a song.** I asked for drafts that would let me compare changes in rhythm. Ray on the Mac asked Nautilus for drafts with different rhythms. Nautilus ran ACE Music v1 Flash on the OMEN's GPU. The audio came back to the Mac, where Ray checked the files and matched the listening levels. My listening notes and Ray's picks went into the wiki log separately.

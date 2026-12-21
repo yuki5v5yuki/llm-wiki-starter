@@ -4,6 +4,8 @@
 
 Wiki を作る前に、[いつもの AI に一問だけ聞いてもらう](./docs/first-question.md)ことができます。リンク先の文を普段のチャットに貼ってみてください。
 
+作者の実例は [今のAI構成図](./docs/my-ai-setup.md#routes) と [説明し直さずに済むまでの経緯](./docs/my-ai-setup.md#why-it-changed) から読めます。
+
 ## はじめ方
 
 どの形でも大切にしてほしいのは、次の点です。使う道具や置き場所は、自分に合わせて変えてかまいません。
@@ -61,6 +63,8 @@ You can start with **one AI assistant** that can edit files. The wiki itself use
 Read [Nine months of building a wiki with AI](./docs/nine-months.en.md) for the story, or use the [guide to choosing components](./docs/components.md) to decide what you can skip. To get started, open your copy of this folder in your AI assistant and give it the [setup guide](./_starter/SETUP-AGENT.md) with this request.
 
 > Set up a personal wiki for me in this repository.
+
+See [the author's current AI setup](./docs/my-ai-setup.en.md#routes) and [how the wiki cut down on retelling the backstory](./docs/my-ai-setup.en.md#why-it-changed).
 
 In the bundled [Hello Wiki exercise](./_starter/examples/hello-wiki/README.md), one fictional source reports 18 notifications, only three of which needed attention. A second reports 24 notifications and only four actual changes. The sample concept note links both sources and suggests notifying people when work changes state, with a separate alert for overdue work.
 

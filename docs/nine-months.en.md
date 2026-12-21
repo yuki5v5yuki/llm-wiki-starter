@@ -284,7 +284,7 @@ Of all this, I think only two things are really needed for the goal: **nightly a
 
 ### 6-1. Who works where (December 21, 2026)
 
-[See the routes from each app through its bot and back to the wiki](my-ai-setup.en.md#routes)
+[See the routes from each app through its bot and back to the wiki](my-ai-setup.en.md#routes) · [How I got to spend less time retelling the backstory](my-ai-setup.en.md#why-it-changed)
 
 The master copy of my wiki, the one I edit, lives on my Mac. Orca is the app I use on that Mac and on my Windows OMEN to assign work to AIs with named roles, which I call bots. In the beginning, a few AIs read the wiki on my computer. Now I sometimes go straight to the bot I want and sometimes give the whole request to the intake bot on my Mac. Since December I have been trying out having that bot pass work on and bring the answers back. I am also trying Codex in that role after using Claude Code.
 
