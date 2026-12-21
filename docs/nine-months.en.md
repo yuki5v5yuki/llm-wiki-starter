@@ -282,6 +282,43 @@ These days, when something catches my attention, I save it with Obsidian Web Cli
 
 Of all this, I think only two things are really needed for the goal: **nightly automation** and **separating entry points by writer.** The wiki grows without the rest. You do not need twenty bots in a row. One AI is enough to start, and to keep going.
 
+### 6-1. Who works where (December 21, 2026)
+
+The master copy of my wiki, the one I edit, lives on my Mac. Orca is the app I use on that Mac and on my Windows OMEN to assign work to AIs with named roles, which I call bots. In the beginning, a few AIs read the wiki on my computer. Now I sometimes go straight to the bot I want and sometimes give the whole request to the intake bot on my Mac. Since December I have been trying out having that bot pass work on and bring the answers back. I am also trying Codex in that role after using Claude Code.
+
+```mermaid
+flowchart TD
+    U["Me"]
+    U --> M["Mac: Orca intake and specialist bots"]
+    U --> C["Cloud assistants: dots, Muse, Duet"]
+    M -->|"Send heavy jobs or Windows checks"| W["Windows OMEN: Orca specialist bots"]
+    M <-->|"Read and record"| K["Mac: master copy of my personal wiki"]
+    K -->|"Copy one way"| R["Reading copies: GitHub and Notion"]
+    R -->|"Read what each assistant can access"| C
+    C -->|"Send notes where supported"| I["Notion inbox"]
+    I -->|"Import at night"| K
+```
+
+| Where the work runs | What I ask for |
+|---|---|
+| **Orca on my Mac** | **Otter (Codex)** implements and checks changes. I ask **Beluga (Claude Code)** when I want Claude's take on a design or implementation. **Europa (Grok)** looks up what people are talking about on X and the web. **Drift (Gemini through Antigravity)** spots things to fix in video or audio, prototypes small web apps, and drafts Japanese prose. **Aurelia (Claude Code)** prototypes 3D, video, and playful interactive work. |
+| **Windows OMEN** | **Nautilus (Claude Code)** takes care of the PC and runs GPU jobs such as image generation and training. **Kraken (Codex)** handles Windows development, experiments, and testing. I can send jobs to them from Orca on my Mac. |
+| **Cloud apps** | I use **Ada (ChatGPT dots)** to talk through everyday decisions, compare options, and track deadlines. **Nereid (Meta Muse)** is an everyday assistant and can carry out allowed actions through the Mac app. I use **Claude Duet** on my phone or on the web to sort out plans and errands when I am away from my desk. |
+
+The Mac and the OMEN are where the Orca bots open files and run commands. The Codex, Claude, Grok, and Gemini models in the table do the computation for their answers in their providers' clouds. When I ask Nautilus to generate images, for instance, the OMEN's GPU does that work.
+
+The editors on my Mac can read the local wiki and write to it. Away from my desk, Duet can look at the private copy I have pushed to GitHub first, then consult the Notion copy of the knowledge notes as needed. The Notion copy is read-only. GitHub has the broader set of source material. When I want Ada or Duet to leave a record, they can put a note in the Notion inbox for the Mac to import at night. When I ask Duet to make a local edit, it passes the work to Claude Code on my Mac.
+
+### 6-2. What happened when I moved the first question up in the README
+
+On December 20, I asked for the invitation to have your usual AI ask you one question to be moved just below the introduction in the public template's README, the page visitors see first.
+
+1. **The Orca intake bot on my Mac** took my request and passed it to **Otter (Codex)** on the same Mac.
+2. **Otter** moved the invitation, updated the working repository first, then applied the same change to the public version. Moving the invitation was the only change in the README.
+3. **The intake bot** opened the public GitHub page, checked that the invitation was the first link in the README body and that it opened the Japanese prompt, then reported back to me. [Public change (December 20)](https://github.com/yuki5v5yuki/llm-wiki-starter/commit/323a6d72c10b2a18d2d09ae3d00f644fee40f898)
+
+The edit was to the public template's introduction. In my personal wiki, I kept a work log of the change I adopted and what was checked.
+
 ---
 
 ## 7. The minimal way to start
