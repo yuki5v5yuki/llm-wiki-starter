@@ -286,24 +286,22 @@ git commit が調停役になれる、と気づいた。同じフォルダを複
 
 私の Wiki の正本（編集の基準にする原本）は Mac にある。Orca は、その Mac と Windows の OMEN で、役割を決めた AI（Bot）に仕事を頼むときに使うアプリだ。始めたころは手元の Wiki を少数の AI で読んでいた。今は、用事に合わせて Bot を直接指名したり、Mac の受付にまとめて頼んだりする。受付が仕事を振って答えを取りまとめるやり方は、12月からの試しだ。受付の AI も、以前の Claude Code から Codex に替えて試している。
 
-```mermaid
-flowchart TD
-    U["私"]
-    U --> M["Mac：Orca の受付・担当 Bot"]
-    U --> C["クラウドの窓口：dots・Muse・Duet"]
-    M -->|"重い処理や Windows での検証を依頼"| W["Windows OMEN：Orca の担当 Bot"]
-    M <-->|"読む・記録する"| K["Mac：個人 Wiki の正本"]
-    K -->|"片道で写す"| R["読む窓：GitHub・Notion の写し"]
-    R -->|"読める範囲を参照"| C
-    C -->|"使える窓口からメモを渡す"| I["Notion の受付箱"]
-    I -->|"夜に取り込む"| K
+```text
+私
+├→ Mac の Orca（受付・担当 Bot）
+│   ├↔ Mac の個人 Wiki 正本を読み書き
+│   └→ Windows OMEN に重い処理・動作確認を依頼
+└→ クラウドの窓口（dots・Muse・Duet）
+
+読む：Mac の Wiki → GitHub・Notion の写し → 対応する窓口
+残す：対応する窓口 → Notion の受付箱 → 夜に Mac の Wiki へ
 ```
 
 | どこで作業するか | 私が頼むこと |
 |---|---|
-| **Mac の Orca** | **Otter（Codex）**に実装や確認。Claude の目で設計や実装を見てほしいときは **Beluga（Claude Code）**。**Europa（Grok）**には X や Web の最近の話題や評判を調べてもらう。動画や音声の直しどころ、小さな Web アプリの試作、日本語の下書きは **Drift（Antigravity で Gemini）**。3D・映像・触って楽しめる表現の試作は **Aurelia（Claude Code）**。 |
-| **Windows の OMEN** | **Nautilus（Claude Code）**には PC の管理や、GPU を使う画像生成・学習など。**Kraken（Codex）**には Windows での開発・実験・動作確認。Mac の Orca からも頼める。 |
-| **クラウドのアプリ** | **Ada（ChatGPT dots）**には日々の相談や比較、期限の確認。**Nereid（Meta Muse）**は日常の窓口で、許可した操作は Mac アプリ経由でも頼める。**Claude Duet** は外出先のスマホや Web から予定や用事を整理するときに使う。 |
+| **Mac の Orca** | **Otter（Codex）** に実装や確認。Claude の目で設計や実装を見てほしいときは **Beluga（Claude Code）**。 **Europa（Grok）** には X や Web の最近の話題や評判を調べてもらう。動画や音声の直しどころ、小さな Web アプリの試作、日本語の下書きは **Drift（Antigravity で Gemini）**。3D・映像・触って楽しめる表現の試作は **Aurelia（Claude Code）**。 |
+| **Windows の OMEN** | **Nautilus（Claude Code）** には PC の管理や、GPU を使う画像生成・学習など。 **Kraken（Codex）** には Windows での開発・実験・動作確認。Mac の Orca からも頼める。 |
+| **クラウドのアプリ** | **Ada（ChatGPT dots）** には日々の相談や比較、期限の確認。 **Nereid（Meta Muse）** は日常の窓口で、許可した操作は Mac アプリ経由でも頼める。**Claude Duet** は外出先のスマホや Web から予定や用事を整理するときに使う。 |
 
 Mac や OMEN は、Orca の Bot がファイルを開いたりコマンドを動かしたりする場所だ。表に出てくる Codex・Claude・Grok・Gemini のモデルが答えを考える計算は各社のクラウドで行われる。Nautilus に頼む画像生成などでは、OMEN の GPU が実際に計算する。
 
@@ -313,9 +311,9 @@ Mac の編集担当は手元の Wiki を読んで記録できる。外から読�
 
 12月20日、私は「いつもの AI に一問だけ聞いてもらう」案内を、公開テンプレートの README（最初に表示される案内）の紹介文のすぐ下に移すよう頼んだ。
 
-1. **Mac の Orca の受付**が依頼を受けて、Mac の **Otter（Codex）** に渡した。
+1. **Mac の Orca の受付** が依頼を受けて、Mac の **Otter（Codex）** に渡した。
 2. **Otter** が案内を移し、作業用リポジトリに反映してから、同じ変更を公開版へ反映した。差分は README の案内の移動だけだった。
-3. **受付**が公開 GitHub を開いた。案内が本文で最初のリンクになっていて、その先で日本語の依頼文を開けることを確かめ、私に結果を返した。[公開版の変更（12月20日）](https://github.com/yuki5v5yuki/llm-wiki-starter/commit/323a6d72c10b2a18d2d09ae3d00f644fee40f898)
+3. **受付** が公開 GitHub を開いた。案内が本文で最初のリンクになっていて、その先で日本語の依頼文を開けることを確かめ、私に結果を返した。[公開版の変更（12月20日）](https://github.com/yuki5v5yuki/llm-wiki-starter/commit/323a6d72c10b2a18d2d09ae3d00f644fee40f898)
 
 ここで編集したのは公開テンプレートの案内だ。私の Wiki には、採用した変更と確認した結果を作業の記録として残した。
 

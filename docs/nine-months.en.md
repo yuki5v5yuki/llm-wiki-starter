@@ -286,17 +286,15 @@ Of all this, I think only two things are really needed for the goal: **nightly a
 
 The master copy of my wiki, the one I edit, lives on my Mac. Orca is the app I use on that Mac and on my Windows OMEN to assign work to AIs with named roles, which I call bots. In the beginning, a few AIs read the wiki on my computer. Now I sometimes go straight to the bot I want and sometimes give the whole request to the intake bot on my Mac. Since December I have been trying out having that bot pass work on and bring the answers back. I am also trying Codex in that role after using Claude Code.
 
-```mermaid
-flowchart TD
-    U["Me"]
-    U --> M["Mac: Orca intake and specialist bots"]
-    U --> C["Cloud assistants: dots, Muse, Duet"]
-    M -->|"Send heavy jobs or Windows checks"| W["Windows OMEN: Orca specialist bots"]
-    M <-->|"Read and record"| K["Mac: master copy of my personal wiki"]
-    K -->|"Copy one way"| R["Reading copies: GitHub and Notion"]
-    R -->|"Read what each assistant can access"| C
-    C -->|"Send notes where supported"| I["Notion inbox"]
-    I -->|"Import at night"| K
+```text
+Me
+├→ Orca on Mac (intake and specialist bots)
+│   ├↔ Read and edit the master wiki on Mac
+│   └→ Send heavy jobs and tests to the Windows OMEN
+└→ Cloud assistants (dots, Muse, Duet)
+
+Read: Mac wiki → GitHub / Notion copies → supported apps
+Keep: Supported apps → Notion inbox → Mac wiki at night
 ```
 
 | Where the work runs | What I ask for |
