@@ -6,6 +6,8 @@ allowed-tools: Bash(*), Read, Write, Edit, Glob, Grep, Agent
 
 # Wiki Compile スキル
 
+書き始める前に Vault の `50_meta/wiki-rules.md` の「Git での保存と同期」を読む。ローカル限定は同期対象外のブランチに分け、未確認の履歴を次の同期や編纂に混ぜない。
+
 LLM Wiki の心臓部。`00_inbox/` と `10_sources/`（RAW LAYER）の素材を分析し、`20_concepts/`（COMPILED LAYER）の概念ノートを更新・新規作成するコンパイルジョブ。
 
 > 「Obsidian は IDE、Markdown ファイルはソースコード、LLM がコンパイラ」— Karpathy
@@ -115,7 +117,7 @@ fi
 
 自動コミットが有効なら今回の概念ノート、INDEX、changelog、inbox の移動だけをパス指定でステージする。`python3 scripts/wiki-paths.py check` を通し、コミットに自分の `Co-Authored-By: Claude Code <noreply@anthropic.com>` を付ける。概念ノートを変更した場合だけ、そのコミットに `compile-YYYYMMDD-HHMMSS` のタグを1件作成する。
 
-承認済みの非公開リモートへ同期する設定なら、`python3 scripts/wiki-paths.py check --ref HEAD` を通し、対象ブランチの push が成功してから今回のタグだけを送る。失敗は隠さず、ローカル保存とブランチ・タグの送信状況を報告する。
+同期には Vault の `50_meta/wiki-rules.md` の「Git での保存と同期」 の `scripts/wiki-push.py` を使う。作業開始時にローカル限定かを確認し、未確認や送信禁止の履歴があればブランチもタグも送らず報告する。再試行は同じコミットIDで送信先の確認から行う。
 
 ## 概念ノートの書き方ルール
 

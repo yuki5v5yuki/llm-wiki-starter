@@ -5,6 +5,8 @@ description: 投函口の未処理URLやWeb Clipperの新着を10_sourcesへ取�
 
 # Wiki Ingest
 
+書き始める前に Vault の `50_meta/wiki-rules.md` の「Git での保存と同期」を読む。ローカル限定は同期対象外のブランチに分け、未確認の履歴を次の同期や編纂に混ぜない。
+
 このスキルを発見したGitリポジトリのルートをVaultとして、未処理URLを`10_sources/articles/`へYAML frontmatter付きMarkdownで保存する。最初に`git rev-parse --show-toplevel`でルートを確定する。判断や概念化は`$compile-wiki`へ任せる。
 
 ## 設定
@@ -87,9 +89,9 @@ Wikiルートで `python3 scripts/wiki-paths.py article-name --directory 10_sour
 7. `python3 scripts/wiki-paths.py check` で名前を検査する。失敗時はコミットせず該当パスを報告する
 8. 変更があれば`wiki-ingest: YYYY-MM-DD — N件の素材を取り込み`でコミットし、自分のモデル名で`Co-Authored-By`を付ける
 
-同期は `50_meta/wiki-rules.md` の「Git での保存と同期」に従う。今回の指示とprofileの「しない」「確認する」「する」を確認し、承認済みの非公開リモートがあればコミットを同期する。push 前に `python3 scripts/wiki-paths.py check --ref HEAD` を通す。失敗時や同期先がない場合はローカル保存済みと報告する。
+同期には Vault の `50_meta/wiki-rules.md` の「Git での保存と同期」 の `scripts/wiki-push.py` を使う。作業開始時にローカル限定かを確認し、未確認や送信禁止の履歴があればブランチもタグも送らず報告する。再試行は同じコミットIDで送信先の確認から行う。
 
-Notionを使う場合は、対象が引き続き未処理で、今回保存した素材がコミット済みであることを確認してから処理済みにする。同期する設定なら push の成功も確認する。
+再試行では、元の項目の識別子と保存済み素材を先に照合する。一致していれば新規作成せず、残りの手順から再開する。Notion に処理済みの印を付けるのは、まだ未処理で元の項目が保存時から変わらず、対応する素材のコミット（同期が必要なら送信先での保存も）を確認できたときだけ。
 
 ## 最終報告
 

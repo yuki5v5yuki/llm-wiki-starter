@@ -187,6 +187,10 @@ assert_file "$editor_vault/40_templates/decision-template.md"
 assert_contains "$editor_vault/README.md" './docs/nine-months.md'
 assert_file "$editor_vault/docs/nine-months.md"
 assert_contains "$claude/CLAUDE.md" "$editor_vault"
+assert_contains "$claude/CLAUDE.md" 'scripts/wiki-push.py'
+assert_contains "$claude/skills/compile-wiki/SKILL.md" 'scripts/wiki-push.py'
+assert_contains "$editor_vault/.agents/skills/compile-wiki/SKILL.md" 'scripts/wiki-push.py'
+assert_contains "$editor_vault/AGENTS.md" 'Wiki-Sync: hold'
 assert_not_contains "$claude/CLAUDE.md" '{{VAULT_PATH}}'
 assert_contains "$claude/skills/wiki-ingest/SKILL.md" 'scripts/wiki-paths.py article-name'
 assert_contains "$claude/skills/wiki-journal/SKILL.md" '50_meta/decisions/README.md'
@@ -195,6 +199,7 @@ assert_not_path "$editor_vault/.cursor"
 (
   cd "$editor_vault"
   python3 scripts/wiki-paths.py check
+  python3 scripts/wiki-push.py --help >/dev/null
   python3 scripts/wiki-bench.py _starter/examples/wiki-bench/trials.tsv >/dev/null
 )
 

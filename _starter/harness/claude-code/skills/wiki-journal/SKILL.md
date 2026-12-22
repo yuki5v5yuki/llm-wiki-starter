@@ -11,6 +11,8 @@ allowed-tools: Bash(*), Read, Write, Edit, Glob, Grep
 
 # Wiki Journal スキル
 
+書き始める前に Vault の `50_meta/wiki-rules.md` の「Git での保存と同期」を読む。ローカル限定は同期対象外のブランチに分け、未確認の履歴を次の同期や編纂に混ぜない。
+
 会話・作業の内容を Obsidian Wiki に記録する軽量スキル。
 
 - **Vault**: `{{VAULT_PATH}}`
@@ -102,7 +104,7 @@ updated_at: YYYY-MM-DD
 
 `50_meta/profile.md` の運用設定に従い、今回のパスだけをステージする。`python3 scripts/wiki-paths.py check` を通してからコミットし、自分の `Co-Authored-By: Claude Code <noreply@anthropic.com>` を付ける。
 
-承認済みの非公開リモートへ同期する設定なら、`python3 scripts/wiki-paths.py check --ref HEAD` を通してから対象ブランチを push する。ローカル保存と push の成否を分けて報告する。
+同期には Vault の `50_meta/wiki-rules.md` の「Git での保存と同期」 の `scripts/wiki-push.py` を使う。作業開始時にローカル限定かを確認し、未確認や送信禁止の履歴があればブランチもタグも送らず報告する。再試行は同じコミットIDで送信先の確認から行う。
 
 ### Step 5: 完了報告
 

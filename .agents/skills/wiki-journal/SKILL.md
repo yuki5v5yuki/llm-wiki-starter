@@ -5,6 +5,8 @@ description: 完了した会話や作業を10_sources/journalへ記録する。�
 
 # Wiki Journal
 
+書き始める前に Vault の `50_meta/wiki-rules.md` の「Git での保存と同期」を読む。ローカル限定は同期対象外のブランチに分け、未確認の履歴を次の同期や編纂に混ぜない。
+
 このスキルを発見したGitリポジトリのルートをVaultとして、そのセッションで何をしたか、何を学んだか、次に何が残るかを`10_sources/journal/`へ記録する。最初に`git rev-parse --show-toplevel`でルートを確定する。単なる逐語ログではなく、本人が後から判断を再利用できる短い記録にする。
 
 ## 安全な開始
@@ -55,7 +57,7 @@ journal: YYYY-MM-DD — タイトル
 Co-Authored-By: Codex (<モデル名>) <noreply@openai.com>
 ```
 
-同期は `50_meta/wiki-rules.md` の「Git での保存と同期」に従う。今回の指示とprofileの「しない」「確認する」「する」を確認し、承認済みの非公開リモートがあればコミットを同期する。push 前に `python3 scripts/wiki-paths.py check --ref HEAD` を通す。失敗時や同期先がない場合はローカル保存済みと報告する。
+同期には Vault の `50_meta/wiki-rules.md` の「Git での保存と同期」 の `scripts/wiki-push.py` を使う。作業開始時にローカル限定かを確認し、未確認や送信禁止の履歴があればブランチもタグも送らず報告する。再試行は同じコミットIDで送信先の確認から行う。
 
 ## 最終報告
 

@@ -43,12 +43,12 @@ Me
 
 Mac wiki inbox → editor imports it → master wiki on Mac
 Master wiki on Mac → private GitHub and read-only Notion copies
-Notion inbox → nightly import → master wiki on Mac
+Notion inbox → bubble notes hourly and nightly, AI journals nightly → master wiki on Mac
 ```
 
 Orca, OpenClaw, and Hermes run tools and open files. Claude, Codex, Grok, and Gemini are the models behind the bots' answers. In this setup the providers' clouds do that computation. When Nautilus makes audio, Claude directs the job and the audio model runs on the OMEN's GPU.
 
-There are two routes back to the wiki. An editor on my Mac can edit the master copy. Notes from outside can go into the inbox and get imported at night. In Notion the reading copy and the inbox are separate. I also keep an iCloud reading copy for my voice assistant. Outputs such as audio files or code have their own homes. I use the wiki work log to keep the decisions and the story of what happened.
+There are two routes back to the wiki. An editor on my Mac can edit the master copy. The same procedure imports bubble notes hourly and during the nightly run, and skips notes already saved. AI journals are imported during the nightly run that starts at 23:00 Japan time. Notion's separate reading copy updates every 15 minutes. I also keep an iCloud reading copy for my voice assistant. Outputs such as audio files or code have their own homes. I use the wiki work log to keep the decisions and the story of what happened.
 
 ## Who I ask by name
 

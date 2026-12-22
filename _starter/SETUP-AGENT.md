@@ -160,7 +160,7 @@ python3 scripts/wiki-paths.py check &&
 
 初回でも`git add -A`や`git add .`は使わない。もともとあった未コミット変更を巻き込まないため、AIはステージするパスを列挙してから実行する。
 
-`REMOTE` を使う場合は、本人が承認した非公開リモートと対象ブランチを設定し、送信する内容を確認する。ローカルの保存が済んだら `python3 scripts/wiki-paths.py check --ref HEAD` を通す。`AUTO_PUSH` に従い、承認済みの同期先へ push する。リモートの作成や公開範囲の変更には本人の承認が必要。
+`REMOTE` を使う場合は、本人が承認した非公開リモートと対象ブランチを設定し、送信する内容を確認する。ローカルの保存が済んだら `python3 scripts/wiki-paths.py check --ref HEAD` を通す。`AUTO_PUSH` に従い、[共通手順](../50_meta/wiki-rules.md#git-での保存と同期) の `scripts/wiki-push.py` で初回に送る履歴全体を確認する。リモートの作成や公開範囲の変更には本人の承認が必要。
 
 ---
 

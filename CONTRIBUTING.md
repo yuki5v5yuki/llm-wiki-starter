@@ -54,7 +54,7 @@ updated_at: 2026-09-04
 4. 新規ノートを柱の目次に登録し、50_meta/changelog.md を更新（[目次の手順](50_meta/wiki-rules.md#目次を更新するとき)）
 5. 既存のステージに他の作業がないことを確認し、今回のパスだけ git add して python3 scripts/wiki-paths.py check
 6. git commit + 概念ノートを変更した場合は新しい compile タグ
-7. 承認済みの非公開リモートへ同期する設定なら python3 scripts/wiki-paths.py check --ref HEAD を通し、対象ブランチと今回のタグだけを push
+7. 承認済みの非公開リモートへ同期する設定なら scripts/wiki-push.py で全未送信履歴と対象タグを確認し、共通手順に従う
 ```
 
 詳細は [[./50_meta/wiki-rules.md]] の「3. コンパイルルール」を参照。

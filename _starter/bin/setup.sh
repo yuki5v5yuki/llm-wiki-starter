@@ -374,7 +374,7 @@ else
     on)
       say "  - Step 6 に沿って今回のファイルだけをステージし、python3 scripts/wiki-paths.py check を実行する"
       say "  - git commit -m 'init: llm-wiki-starter から Vault を初期化'"
-      say "  - 持ち主が承認済みの非公開同期先への push を有効にした場合だけ、HEAD を検査してから push する"
+      say "  - 持ち主が承認済みの非公開同期先への push を有効にした場合だけ、scripts/wiki-push.py と Wiki Rules の手順で全履歴を確認してから同期する"
       ;;
     off) say "  - 変更を未ステージ・未コミットで残す";;
     unset) say "  - ステージやコミットの前に、持ち主の Git の希望を確認する";;

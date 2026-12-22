@@ -9,6 +9,8 @@ allowed-tools: Bash(*), Read, Write, Edit, Glob, Grep, WebFetch, mcp__playwright
 
 # Wiki Ingest スキル
 
+書き始める前に Vault の `50_meta/wiki-rules.md` の「Git での保存と同期」を読む。ローカル限定は同期対象外のブランチに分け、未確認の履歴を次の同期や編纂に混ぜない。
+
 投函口の未処理 URL を取得し、Obsidian Wiki の `10_sources/articles/` に素材として保存する。**判断はしない**（統合は compile-wiki の仕事）。
 
 - **Vault**: `{{VAULT_PATH}}`
@@ -278,9 +280,9 @@ frontmatter にも残す: `retrieval_depth: 1` と `followed_links: [...]`。候
 
 Vault の `AGENTS.md`、`50_meta/wiki-rules.md` と `50_meta/profile.md` に従う。作業前のステージに他の変更がある場合は混ぜずに止める。検証に通った成功候補だけローカルの投函口で処理済みにする。今回の素材と更新したキューだけをパス指定でステージし、`python3 scripts/wiki-paths.py check` を通したらコミットする（自動コミットが有効な場合）。
 
-承認済みの非公開リモートへ同期する設定なら、`python3 scripts/wiki-paths.py check --ref HEAD` を通し、対象ブランチを push する。失敗時はローカル保存済み・リモート未反映を区別して報告する。
+同期には Vault の `50_meta/wiki-rules.md` の「Git での保存と同期」 の `scripts/wiki-push.py` を使う。作業開始時にローカル限定かを確認し、未確認や送信禁止の履歴があればブランチもタグも送らず報告する。再試行は同じコミットIDで送信先の確認から行う。
 
-Notion の処理済み状態は、素材がコミット済みで、この項目が今も未処理であることを確認してから更新する。同期する設定なら push の成功も確認する。
+再試行では、元の項目の識別子と保存済み素材を先に照合する。一致していれば新規作成せず、残りの手順から再開する。Notion の印は、項目が未処理で保存時から変わっておらず、素材のコミット（同期が必要なら送信先での保存も）が確認できたときだけ付ける。
 
 Playwright を使った場合はブラウザを閉じる。
 
