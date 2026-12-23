@@ -98,19 +98,60 @@ class WikiToolsSmokeTest(unittest.TestCase):
         (excluded / "draft.md").write_text("# 受付 締め切り [例]\n", encoding="utf-8")
         result = self.run_tool(SEARCH, "[例] 締め切り 受付", "--format", "json")
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertEqual(result.stderr, "")
+        rows = json.loads(result.stdout)
         self.assertEqual(
-            [row["path"] for row in json.loads(result.stdout)],
-            ["50_meta/decisions/0002-example.md", "20_concepts/all.md"],
+            [row["path"] for row in rows],
+            ["50_meta/decisions/0002-example.md", "20_concepts/all.md", "20_concepts/partial.md"],
         )
+        self.assertTrue(rows[2]["excerpt"].startswith("[欠けた語: [例]] "))
+        self.assertFalse(rows[0]["excerpt"].startswith("[欠けた語:"))
+
+    @unittest.skipUnless(shutil.which("rg"), "ripgrep is not installed")
+    def test_search_reports_partial_only_and_a_term_absent_from_scope(self):
+        concepts = self.root / "20_concepts"
+        (concepts / "clock.md").write_text("# ゼンマイ\n振り子\n", encoding="utf-8")
+        (concepts / "dial.md").write_text("# 文字盤\n振り子\n", encoding="utf-8")
+        (self.root / "50_meta" / "profile.md").write_text("振り子 星形の歯車\n", encoding="utf-8")
+        excluded = concepts / "docs"
+        excluded.mkdir()
+        (excluded / "draft.md").write_text("振り子 星形の歯車\n", encoding="utf-8")
+
+        result = self.run_tool(SEARCH, "振り子 星形の歯車", "--format", "tsv")
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertEqual(
+            result.stderr.splitlines(),
+            ["全部の語を含むノートはありません。以下は1語欠けた候補です"
+             "（検索対象のどのノートにも無い語: 星形の歯車）"],
+        )
+        header, *rows = [line.split("\t") for line in result.stdout.splitlines()]
+        self.assertEqual(header, ["path", "title", "type", "confidence", "updated_at", "hits", "excerpt"])
+        self.assertEqual({row[0] for row in rows}, {"20_concepts/clock.md", "20_concepts/dial.md"})
+        self.assertTrue(all(row[-1].startswith("[欠けた語: 星形の歯車] ") for row in rows))
+
+        result = self.run_tool(SEARCH, "振り子 ゼンマイ 文字盤", "--format", "json")
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertEqual(
+            result.stderr.splitlines(),
+            ["全部の語を含むノートはありません。以下は1語欠けた候補です"],
+        )
+
+        result = self.run_tool(SEARCH, "振り子 星形の歯車 月形の歯車", "--format", "json")
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertEqual(json.loads(result.stdout), [])
+        self.assertEqual(result.stderr, "")
 
     @unittest.skipUnless(shutil.which("rg"), "ripgrep is not installed")
     def test_search_with_no_scope_does_not_search_the_working_directory(self):
         empty = self.root / "empty"
         empty.mkdir()
         self.root = empty
-        result = self.run_tool(SEARCH, "wiki-search", "--format", "json")
-        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
-        self.assertEqual(json.loads(result.stdout), [])
+        for query in ("wiki-search", "wiki-search ripgrep"):
+            with self.subTest(query=query):
+                result = self.run_tool(SEARCH, query, "--format", "json")
+                self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+                self.assertEqual(json.loads(result.stdout), [])
+                self.assertEqual(result.stderr, "")
 
 
 if __name__ == "__main__":

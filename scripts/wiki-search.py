@@ -6,7 +6,7 @@ LLM agent (Claude Code / Codex / Cursor) が「次に読むべきノート」を
 依存: ripgrep (rg)。PyYAML は任意。
 
 仕様:
-- 入力: 検索語（複数語は空白区切りで、すべて含むノートを探す）
+- 入力: 検索語（複数語は空白区切りで、全語一致の次に、1語欠けたノートを並べる）
 - 出力: ファイルパス + タイトル + type + tags + confidence + updated_at + ヒット抜粋
 - スコープ: 20_concepts/ + 30_projects/ + INDEX.md + 50_meta/glossary.md + 50_meta/decisions/
 - 索引なし、キャッシュなし、常駐プロセスなし、LLM 内蔵なし
@@ -21,6 +21,7 @@ LLM agent (Claude Code / Codex / Cursor) が「次に読むべきノート」を
 
 import argparse
 import json
+import math
 import os
 import re
 import subprocess
@@ -47,7 +48,6 @@ SCOPE_FILES = [
 ]
 EXCLUDE_DIRS = {".git", ".obsidian", ".agents", ".claude", ".codex", ".cursor", "_starter", "docs", "node_modules", ".venv", "__pycache__"}
 FRONTMATTER_END = re.compile(r"^---[ \t]*$", re.MULTILINE)
-TITLE_HEADING = re.compile(r"^# (.*)$", re.MULTILINE)
 METADATA_FIELD = re.compile(r"^([a-z_][a-z0-9_-]*):(?:[ \t]+|$)(.*)$")
 SEARCH_FIELDS = {"title", "type", "tags", "confidence", "updated_at"}
 QUOTED_VALUE = r"""(?:"(?:\\.|[^"\\])*"|'(?:''|[^'])*')"""
@@ -145,21 +145,11 @@ def get_title(path: Path, text: str) -> str:
     return path.stem
 
 
-def run_ripgrep(query: str, paths: list[Path], *, literal: bool = False) -> dict[Path, list[tuple[int, str]]]:
+def run_ripgrep(args: list[str], paths: list[Path]) -> str:
     existing_paths = [str(path) for path in paths if path.exists()]
     if not existing_paths:
-        return {}
-    cmd = [
-        "rg",
-        "--json",
-        "--no-heading",
-        "-i",
-        "--max-count", "3",
-        "-e", query,
-    ]
-    if literal:
-        cmd.append("--fixed-strings")
-    cmd.extend(existing_paths)
+        return ""
+    cmd = ["rg", "-i", *args, *existing_paths]
     try:
         out = subprocess.run(cmd, capture_output=True, text=True, timeout=10)
     except FileNotFoundError:
@@ -168,9 +158,13 @@ def run_ripgrep(query: str, paths: list[Path], *, literal: bool = False) -> dict
     except subprocess.TimeoutExpired:
         print("ERROR: ripgrep timeout (10s)", file=sys.stderr)
         sys.exit(1)
+    return out.stdout
 
+
+def find_hit_lines(query: str, paths: list[Path]) -> dict[Path, list[tuple[int, str]]]:
+    output = run_ripgrep(["--json", "--no-heading", "--max-count", "3", "-e", query], paths)
     hits = defaultdict(list)
-    for line in out.stdout.splitlines():
+    for line in output.splitlines():
         try:
             evt = json.loads(line)
         except json.JSONDecodeError:
@@ -197,61 +191,126 @@ def title_match_bonus(query: str, title: str) -> int:
     return 0
 
 
-def multiword_match(
-    text: str, metadata_title: str, patterns: list[re.Pattern[str]]
-) -> tuple[int, int, list[str]]:
-    """Rank by distinct words in the title and body, keeping up to three hit lines."""
-    end = FRONTMATTER_END.search(text, 4) if text.startswith("---\n") else None
-    body = text[end.end():] if end else text
-    heading = TITLE_HEADING.search(body)
-    heading_title = heading[1] if heading else ""
-    if heading:
-        body = body[:heading.start()] + body[heading.end():]
-    title_hits = sum(
-        bool(pattern.search(heading_title) or pattern.search(metadata_title))
-        for pattern in patterns
-    )
-    body_hits = sum(bool(pattern.search(body)) for pattern in patterns)
-    hit_lines = []
+def multiword_scores(
+    candidates: dict[Path, str], words: list[str], limit: int
+) -> tuple[list[float], dict[Path, tuple[list[str], float]], list[str]]:
+    """Compute BM25-style weights from the union of documents matching any term."""
+    document_frequency = [0] * len(words)
+    total_length = 0
+    eligible = {}
+    for path, text in candidates.items():
+        lowered = text.lower()
+        counts = [lowered.count(word) for word in words]
+        missing = [word for word, count in zip(words, counts) if not count]
+        for index, count in enumerate(counts):
+            document_frequency[index] += bool(count)
+        total_length += len(text)
+        if len(missing) <= 1 and len(missing) < len(words):
+            eligible[path] = (missing, counts)
+
+    total = len(candidates)
+    weights = [math.log1p((total - df + 0.5) / (df + 0.5)) for df in document_frequency]
+    absent = [word for word, frequency in zip(words, document_frequency) if not frequency]
+    if not eligible:
+        return weights, {}, absent
+
+    average_length = total_length / total
+    full_count = sum(not missing for missing, _ in eligible.values())
+    result = {}
+    for path, (missing, counts) in eligible.items():
+        # Omit work on partial matches when the requested page is already full.
+        if missing and 0 <= limit <= full_count:
+            continue
+        # Discount repetition and boost focused short notes. Cap the length
+        # adjustment so that a long reference can still rank on its evidence.
+        length_ratio = min(len(candidates[path]) / average_length, 1.0)
+        normalization = 1.2 * (0.25 + 0.75 * length_ratio)
+        score = sum(
+            weight * count * 2.2 / (count + normalization)
+            for weight, count in zip(weights, counts)
+        )
+        result[path] = (missing, score)
+    return weights, result, absent
+
+
+def multiword_excerpt(text: str, words: list[str], matched_count: int) -> tuple[int, str, int]:
+    hits = best_count = together = 0
+    excerpt = ""
     for line in text.splitlines():
-        if any(pattern.search(line) for pattern in patterns):
-            hit_lines.append(line)
-            if len(hit_lines) == 3:
-                break
-    return title_hits, body_hits, hit_lines
+        lowered = line.lower()
+        count = sum(word in lowered for word in words)
+        hits += bool(count)
+        together += count >= 2
+        if count > best_count:
+            best_count = count
+            excerpt = line
+        if hits >= 3 and best_count == matched_count and (together >= 3 or matched_count == 1):
+            break
+    return min(hits, 3), excerpt, min(together, 3)
 
 
 def search(query: str, limit: int) -> list[dict]:
-    words = query.split()
-    patterns = (
-        [re.compile(re.escape(word), re.IGNORECASE) for word in dict.fromkeys(word.lower() for word in words)]
-        if len(words) > 1 else []
-    )
-    # One required word narrows the candidates. The whole file determines the
-    # other matches, so ripgrep's three-line excerpt cap cannot hide later words.
-    anchor = max(words, key=len) if patterns else query
-    hits = run_ripgrep(anchor, SCOPE_DIRS + SCOPE_FILES, literal=bool(patterns))
-    ranked = []
-    for path, matches in hits.items():
+    terms = query.split()
+    multiword = len(terms) > 1
+    spelling = {}
+    for term in terms:
+        spelling.setdefault(term.lower(), term)
+    words = list(spelling)
+    paths = SCOPE_DIRS + SCOPE_FILES
+    hits = {}
+    if multiword:
+        args = ["--files-with-matches", "--null", "--fixed-strings"]
+        for word in words:
+            args.extend(["-e", word])
+        candidate_paths = (Path(name) for name in run_ripgrep(args, paths).split("\0") if name)
+    else:
+        hits = find_hit_lines(query, paths)
+        candidate_paths = iter(hits)
+
+    candidates = {}
+    for path in candidate_paths:
+        if EXCLUDE_DIRS.intersection(path.parts):
+            continue
         try:
-            text = path.read_text()
-        except Exception:
+            candidates[path] = path.read_text()
+        except (OSError, UnicodeError):
             continue
-        if patterns and not all(pattern.search(text) for pattern in patterns):
-            continue
+
+    weights, ranking, absent = multiword_scores(candidates, words, limit) if multiword else ([], {}, [])
+    ranked = []
+    ranked_paths = ranking if multiword else candidates
+    for path in ranked_paths:
+        text = candidates[path]
         fm = parse_frontmatter(text)
         title = get_title(path, text)
-        if patterns:
-            metadata_title = fm.get("title")
-            if not isinstance(metadata_title, str):
-                metadata_title = ""
-            title_hits, body_hits, hit_lines = multiword_match(text, metadata_title, patterns)
-            priority = (-title_hits, -body_hits, -len(hit_lines))
-            score = len(hit_lines)
+        missing = []
+        if multiword:
+            missing, relevance = ranking[path]
+            metadata_title = fm.get("title", "")
+            titles = [title.lower()]
+            if isinstance(metadata_title, str):
+                titles.append(metadata_title.lower())
+            title_hits = sum(any(word in value for value in titles) for word in words)
+            title_score = max(
+                sum(weight for word, weight in zip(words, weights) if word in value)
+                / (1 + len(value) / 60)
+                for value in titles
+            )
+            hit_count, excerpt, together = multiword_excerpt(text, words, len(words) - len(missing))
+            if not title_hits:
+                # Repeated co-occurrence in the text supports a connection
+                # when the main heading does not describe the query.
+                relevance *= 1 + 0.1 * max(0, together - 1)
+            priority = (len(missing), -title_hits, -(relevance + title_score))
+            score = hit_count
         else:
-            hit_lines = [line for _, line in matches]
-            score = len(hit_lines) + title_match_bonus(query, title)
+            hit_count = len(hits[path])
+            excerpt = hits[path][0][1]
+            score = hit_count + title_match_bonus(query, title)
             priority = (-score,)
+        excerpt = excerpt.strip()[:200]
+        if missing:
+            excerpt = f"[欠けた語: {spelling[missing[0]]}] {excerpt}"
         result = {
             "path": str(path.relative_to(ROOT)),
             "title": title,
@@ -259,17 +318,23 @@ def search(query: str, limit: int) -> list[dict]:
             "tags": fm.get("tags", []) if isinstance(fm.get("tags"), list) else [],
             "confidence": fm.get("confidence", ""),
             "updated_at": str(fm.get("updated_at", "")),
-            "hits": len(hit_lines),
+            "hits": hit_count,
             "score": score,
-            "excerpt": hit_lines[0].strip()[:200] if hit_lines else "",
+            "excerpt": excerpt,
         }
         ranked.append((priority, result))
     ranked.sort(key=lambda item: item[1]["path"])
-    if patterns:
+    if multiword:
         # Stable sort: a newer updated_at breaks ties before the final path tie-break.
         ranked.sort(key=lambda item: item[1]["updated_at"], reverse=True)
     ranked.sort(key=lambda item: item[0])
-    return [result for _, result in ranked[:limit]]
+    results = [result for _, result in ranked[:limit]]
+    if multiword and results and all(missing for missing, _ in ranking.values()):
+        message = "全部の語を含むノートはありません。以下は1語欠けた候補です"
+        if absent:
+            message += "（検索対象のどのノートにも無い語: " + "、".join(spelling[word] for word in absent) + "）"
+        print(message, file=sys.stderr)
+    return results
 
 
 def render_pretty(results: list[dict]) -> str:
