@@ -161,8 +161,8 @@ ingestが処理に成功した行だけ`- [x]`に変わる。このファイル�
 
 1. **Vault のルートを再確認する。** Step 0 と同じルート判定を行う。親の Git が見えたり、予定外の変更が記録対象に加わったりした場合は止める。ZIP で Git がまだない場合だけ、Vault のルートで `git init -b main` を実行する。
 2. **Git に記録する名前とメールを確かめる。** `git config --get user.name` と `git config --get user.email` を別々に確認する。未設定または空の項目は、コミット履歴に残す値を持ち主に聞き、返答を待つ。GitHub で普段のメールを出したくない人には、[Settings → Emails にある GitHub の noreply アドレス](https://docs.github.com/en/account-and-profile/how-tos/email-preferences/setting-your-commit-email-address) を案内する。空だった項目だけを、初期化済みのこの Vault で `git config --local user.name "<持ち主の名前>"` または `git config --local user.email "<持ち主のメール>"` で設定する。
-3. **ファイルを一つずつ指定する。** 先に `git diff --cached --name-only` が空であることを確認する。既にステージ済みのファイルがあれば作業を止める。clone では、今回作成・変更した Vault 内のファイルだけを選ぶ。ZIP では、Step 0 で控えた元の配布ファイル全部（変更のないファイルと隠しファイルも含む）と、今回 Vault 内に作った記録対象のファイルを選ぶ。渡すのは確認済みのファイルの相対パスだけ。`git --literal-pathspecs add --` の後ろに個別に並べる。フォルダ単位の指定、`git add .`、`git add -A` は使わない。
-4. **記録する内容を見てからコミットする。** ステージ後は `git diff --cached --name-status` と `git diff --cached` で、対象の漏れや混入がないか照合する。ZIP では Step 0 の配布一覧が全て入っていることも確認する。除外設定などで入らないファイルがあれば、理由を確かめて持ち主に報告する。問題がなければ `python3 scripts/wiki-paths.py check` を通し、`git commit -m "init: llm-wiki-starter から Vault を初期化"` で記録する。
+3. **ファイルを一つずつ指定する。** 先に `git diff --cached --name-only` が空であることを確認する。既にステージ済みのファイルがあれば作業を止める。clone では、今回作成・変更した Vault 内のファイルだけを選ぶ。ZIP では、Step 0 で控えた元の配布ファイル全部（変更のないファイルと隠しファイルも含む）と、今回 Vault 内に作った記録対象のファイルを選ぶ。初期化で改名した配布ファイルは、旧パスを外して新パスを指定する。渡すのは確認済みのファイルの相対パスだけ。`git --literal-pathspecs add --` の後ろに個別に並べる。フォルダ単位の指定、`git add .`、`git add -A` は使わない。
+4. **記録する内容を見てからコミットする。** ステージ後は `git diff --cached --name-status` と `git diff --cached` で、対象の漏れや混入がないか照合する。ZIP では Step 0 の配布一覧と照合し、初期化で改名したファイルは新パスで確認する。理由が分からない欠けがあれば、作業を止めて持ち主に確認する。除外設定などで入らないファイルがあれば、理由を確かめて持ち主に報告する。問題がなければ `python3 scripts/wiki-paths.py check` を通し、`git commit -m "init: llm-wiki-starter から Vault を初期化"` で記録する。
 
 `REMOTE` を使う場合は、本人が承認した非公開リモートと対象ブランチを設定し、送信する内容を確認する。ローカルの保存が済んだら `python3 scripts/wiki-paths.py check --ref HEAD` を通す。`AUTO_PUSH` に従い、[共通手順](../50_meta/wiki-rules.md#git-での保存と同期) の `scripts/wiki-push.py` で初回に送る履歴全体を確認する。リモートの作成や公開範囲の変更には本人の承認が必要。
 
