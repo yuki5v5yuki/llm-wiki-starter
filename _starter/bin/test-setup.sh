@@ -13,11 +13,15 @@ assert_not_path() { [ ! -e "$1" ] || fail "作られないはずのパスがあ�
 assert_contains() { grep -Fq -- "$2" "$1" || fail "$1 に次の文字列がありません: $2"; }
 assert_not_contains() { ! grep -Fq -- "$2" "$1" || fail "$1 に次の文字列が残っています: $2"; }
 
-make_fixture() {
-  local name="$1"
+make_fixture() (
+  local name="$1" entry
   mkdir -p "$TEST_ROOT/$name/vault" "$TEST_ROOT/$name/user-home"
-  cp -R "$REPO/." "$TEST_ROOT/$name/vault/"
-}
+  shopt -s dotglob
+  for entry in "$REPO/"*; do
+    [ "${entry##*/}" = .git ] && continue
+    cp -R "$entry" "$TEST_ROOT/$name/vault/"
+  done
+)
 
 run_setup() {
   local name="$1"
@@ -198,6 +202,12 @@ assert_contains "$editor_vault/.agents/skills/compile-wiki/SKILL.md" 'scripts/wi
 assert_not_path "$editor_vault/.cursor"
 (
   cd "$editor_vault"
+  # ZIP と clone のどちらを元にしても、この一時 Vault だけでパス検査を行う。
+  unset $(git rev-parse --local-env-vars)
+  export HOME="$TEST_ROOT/editors/user-home"
+  export XDG_CONFIG_HOME="$HOME/.config"
+  git init --quiet --template=
+  git add -- AGENTS.md CONTRIBUTING.md 50_meta/profile.md
   python3 scripts/wiki-paths.py check
   python3 scripts/wiki-push.py --help >/dev/null
   python3 scripts/wiki-bench.py _starter/examples/wiki-bench/trials.tsv >/dev/null

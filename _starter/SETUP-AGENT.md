@@ -184,7 +184,7 @@ python3 scripts/wiki-bench.py _starter/examples/wiki-bench/trials.tsv  # 架空�
 _starter/examples/hello-wiki/README.md を読み、ネット接続とpushを使わずにHello Wikiを最後まで実行して。
 ```
 
-同梱した架空の2素材から概念ノート1本を作り、lintと検索で確認する。柱の目次に登録してルートからたどれるかも確かめる。この練習では changelog、commit、tag は省く。外部サイトの状態やログインに左右されないため、これを最初の成功判定にする。本物のURL取り込みは、その後に必要なサービスだけ接続して試す。
+同梱した架空の2素材から概念ノート1本を作り、lintと検索で確認する。柱の目次に登録してルートからたどれるかも確かめる。練習中は changelog、コミット、タグを作らない。初期化の一部としてローカルに記録するかは、日誌を書いてから確認する。外部サイトの状態やログインに左右されないため、これを最初の成功判定にする。本物のURL取り込みは、その後に必要なサービスだけ接続して試す。
 
 ### 初回の日誌 / First journal
 
@@ -193,7 +193,13 @@ Hello Wikiの結果を確認してから、`40_templates/journal-template.md` �
 - **完了**：合格条件を確認できたら、本文に「Hello Wikiを実行し、lintと検索で確認した」と記録する。日誌を先に書いていた場合も、次の作業欄のHello Wikiだけを取り除き、併記した未完了の作業（例：「最初の自分のノートを書く」）は残す。
 - **未実施・途中**：完了扱いにせず、次の作業欄に「Hello Wikiを試す」か、残っている作業（例：「Hello Wikiの検索を確認する」）を書く。
 
-Write or update the first journal after checking the outcome of Hello Wiki. If the exercise passed, record it under “What I did” and remove only the finished Hello Wiki item from “Next steps.” Keep other pending work, such as “Write my first real note.” If the exercise was skipped or is unfinished, keep the specific next step, such as “Run Hello Wiki” or “Verify the Hello Wiki search.” Use these rules for manual setup too.
+Write or update the first journal after checking the outcome of Hello Wiki. If the exercise passed, record it under “What I did” and remove only the finished Hello Wiki item from “Next steps.” Keep other pending work, such as “Write my first real note.” If the exercise was skipped or is unfinished, keep the specific next step, such as “Run Hello Wiki” or “Verify the Hello Wiki search.” If the owner chose to commit during setup, save the verified exercise and first journal in a separate local commit. Otherwise leave them unstaged and uncommitted. Use these rules for manual setup too.
+
+### 練習と日誌を記録する
+
+- **`AUTO_COMMIT=する`**：Hello Wiki の点検が通り、初回の日誌を書いたら、Step 6 と同じ Vault の Git で、今回の変更だけを別のローカルコミットにする。対象は架空素材2件、概念ノート1件、その柱の目次、初回の日誌の5ファイル。[練習の README](examples/hello-wiki/README.md#試した後) の一覧に沿って、実際のファイル名を一つずつ指定する。
+- ステージ前に Git のルートと `git diff --cached --name-only` が空であることを確認する。練習前から対象に未コミットの変更がある場合や、別の変更がすでにステージされている場合は止めて持ち主に知らせる。ほかの未コミット変更はステージしない。`git --literal-pathspecs add --` の後ろに5つの相対パスを並べ、`git diff --cached --name-status` と `git diff --cached` で漏れと混入を確認する。`python3 scripts/wiki-paths.py check` を通してからコミットし、`git status --short` で残った変更を確認する。この練習の手順で push はしない。
+- **`AUTO_COMMIT=しない`、または設定の返答待ち**：練習と日誌は未ステージ・未コミットのまま残す。ZIP から始めた場合も、このために Git を作る必要はない。練習を省略した場合や点検がまだ通っていない場合は、日誌に残りの作業を書き、その時点ではこのコミットに進まない。
 
 ---
 
@@ -214,4 +220,4 @@ Write or update the first journal after checking the outcome of Hello Wiki. If t
 4. 同梱済みの`00_inbox/urls.md`を投函口として確認する
 5. 自動コミットを選んだ場合だけ、Step 6 の clone / ZIP の分岐に従って対象を選び、ファイル名と中身を確認してコミットする。push するのは承認済みの同期先があり、設定で選んだ場合だけ。自動コミットを選ばなければ確認だけ行い、変更を未ステージ・未コミットで残す
 6. 新しいCodexタスクでAGENTSと4スキルを確認する
-7. Step 7に沿ってHello Wikiを実行し、lintと検索で結果を確かめる。その結果に合わせて初回の日誌を書き、すでに日誌があれば更新する（「初回の日誌 / First journal」と同じ扱い）
+7. Step 7に沿ってHello Wikiを実行し、lintと検索で結果を確かめる。その結果に合わせて初回の日誌を書き、すでに日誌があれば更新する。自動コミットを選び、点検が通った場合だけ、Step 7 の「練習と日誌を記録する」に沿って5ファイルを個別に記録する。

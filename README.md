@@ -82,7 +82,7 @@ You can add as many editors as you need and give them the same wiki permissions.
 
 Cloud-based assistants can also contribute. An assistant with connector write access can add a draft to `00_inbox/`. An assistant that reads a copy can give you a draft to add yourself.
 
-The repository's AI instructions point to the setup guide. The assistant should ask eight setup questions in your language, with an optional ninth, then end its turn and wait for your explicit reply before changing files or running setup. You can choose whether setup creates a local Git commit. Hello Wiki and the first journal follow that step.
+The repository's AI instructions point to the setup guide. The assistant should ask eight setup questions in your language, with an optional ninth, then end its turn and wait for your explicit reply before changing files or running setup. You can choose whether setup creates a local Git commit. If you choose to commit during setup, the verified Hello Wiki files and first journal are saved in a separate local commit.
 
 **[Japanese is the source](./docs/nine-months.md). English parts are translations.** The component guide, setup instructions, rules, and templates are in Japanese.
 
@@ -165,6 +165,12 @@ AI 1つ・手動で始める人も、書き込み権限の違う AI を使う人
 - 初期化後に新しいタスクを開き、「このVaultの入口と使えるWikiスキルを教えて」と頼む。`AGENTS.md`、`INDEX.md`、`$wiki-ingest`、`$compile-wiki`、`$wiki-pipeline`、`$wiki-journal` が確認できれば準備完了
 
 > セットアップスクリプトはmacOS / Linux / WSL向け。Windowsネイティブでは、WSLから実行するか `_starter/SETUP-AGENT.md` の手作業手順を使う。
+
+### Claude Codeで始める場合
+
+1. ターミナルで Wiki のフォルダへ移動し、`claude` を起動します。[Claude Code のクイックスタート](https://code.claude.com/docs/en/quickstart)
+2. 「`_starter/SETUP-AGENT.md` を読んで、このフォルダに私の Wiki を作って」と頼みます。設定の質問で Claude Code を選びます。
+3. 初期化後、同じフォルダで Claude Code を起動し直します。`/memory` で `CLAUDE.md` が見えるか確かめ、「`INDEX.md` を読んで、Wiki の入口を教えて」と頼みます。`/skills` で `wiki-ingest`、`compile-wiki`、`wiki-pipeline`、`wiki-journal` が見えれば準備完了です。[設定の読み込み](https://code.claude.com/docs/en/memory)・[スキルの確認](https://code.claude.com/docs/en/skills)
 
 AI を使わずに手で進めたい場合は `_starter/SETUP-AGENT.md` を自分で上から読めばよい。同じ手順を人間向けにも書いてある。
 
