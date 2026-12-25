@@ -10,6 +10,8 @@ Wiki を作る前に、[いつもの AI に一問だけ聞いてもらう](./doc
 
 作者の実例は [今のAI構成図](./docs/my-ai-setup.md#routes) と [説明し直さずに済むまでの経緯](./docs/my-ai-setup.md#why-it-changed) から読めます。
 
+パソコンでセットアップする前に、[Git](https://git-scm.com/install/)（変更の記録）、[Python 3](https://www.python.org/downloads/)（Wiki の道具を動かす）、[ripgrep](https://github.com/BurntSushi/ripgrep#installation)（検索）を用意します。ターミナルで `git --version`、`python3 --version`、`rg --version` がそれぞれ表示されれば準備できています。Windows では Git Bash を開き、`python3` がなければ `python --version` で Python 3 を確認します。
+
 ## はじめ方
 
 どの形でも大切にしてほしいのは、次の点です。使う道具や置き場所は、自分に合わせて変えてかまいません。
@@ -22,7 +24,7 @@ Wiki を作る前に、[いつもの AI に一問だけ聞いてもらう](./doc
 
 まず1件、記事や曲を残してみるなら [気になったものを1件だけ保存する](./docs/first-capture.md) へ。感想は空欄のまま、あとで見返せます。
 
-1. この GitHub ページの **Use this template** で自分用のリポジトリを作り、パソコンにコピー（clone）する。日記や仕事のメモを入れるなら **Private（非公開）** を選ぶ。GitHub を使わないなら **Code → Download ZIP** で保存して展開する。
+1. この GitHub ページの **Use this template** で自分用のリポジトリを作り、パソコンにコピー（clone）する。日記や仕事のメモを入れるなら **Private（非公開）** を選ぶ。GitHub のアカウントを使わずに始めるなら **Code → Download ZIP** で保存し、ほかの Git 管理フォルダの外に展開する。初回の記録を作るときに使うので、元の ZIP は残しておく。
 2. ファイルを編集できる AI でそのフォルダ自体を開き、「`_starter/SETUP-AGENT.md` を読んで、このフォルダに私の Wiki を作って」と頼む。AI が設定を質問するので、答えてから作業を始めてもらう。
 3. 初期化後、新しい AI タスクで `INDEX.md` と `50_meta/profile.md`、使う Wiki スキルが見えるか確かめる。[Hello Wiki](./_starter/examples/hello-wiki/README.md) で練習し、同じフォルダを Obsidian で開く。
 
@@ -64,9 +66,13 @@ This template helps you build a personal wiki that your AI assistants can share.
 
 You can start with **one AI assistant** that can edit files. The wiki itself uses plain Markdown files and Git to track changes. You can read it in Obsidian or any text editor. You don’t need to write code.
 
-Read [Nine months of building a wiki with AI](./docs/nine-months.en.md) for the story, or use the [guide to choosing components](./docs/components.md) to decide what you can skip. To get started, open your copy of this folder in your AI assistant and give it the [setup guide](./_starter/SETUP-AGENT.md) with this request.
+Read [Nine months of building a wiki with AI](./docs/nine-months.en.md) for the story, or use the [guide to choosing components](./docs/components.md) to decide what you can skip.
 
-> Set up a personal wiki for me in this repository.
+Before setup, install [Git](https://git-scm.com/install/), [Python 3](https://www.python.org/downloads/), and [ripgrep](https://github.com/BurntSushi/ripgrep#installation). Check them with `git --version`, `python3 --version`, and `rg --version`. On Windows, open Git Bash and use `python --version` if `python3` is unavailable.
+
+Use **Use this template** to create your own repository and clone it. Choose **Private** for personal notes. You can also choose **Code → Download ZIP**, extract it outside any existing Git repository, and keep the original ZIP for the optional first commit. Open the folder itself in your AI assistant and give it the [setup guide](./_starter/SETUP-AGENT.md) with this request.
+
+> Read `_starter/SETUP-AGENT.md` and set up a personal wiki for me in this folder.
 
 See [the author's current AI setup](./docs/my-ai-setup.en.md#routes) and [how the wiki cut down on retelling the backstory](./docs/my-ai-setup.en.md#why-it-changed).
 
@@ -302,6 +308,8 @@ Codexのrepo-localスキルはリポジトリのルートを自動検出する�
 - 任意: yt-dlp（YouTube 字幕の取り込み）、Obsidian Web Clipper（PC からの素材投函）
 
 ### 開発時の確認
+
+初期化前のテンプレートで実行します。`test-setup.sh` は配布時のひな形を使って初期化を試すテストです。
 
 ```bash
 python3 -m unittest discover -s tests

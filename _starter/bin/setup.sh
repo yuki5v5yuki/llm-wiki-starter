@@ -352,10 +352,10 @@ if [ "$OUTPUT_LANG" = en ]; then
   say "  - Fill in 50_meta/profile.md, including coding experience."
   say "  - Keep getting-started or rename the topic folder and update both index links."
   say "  - Check the inbox for links (default: 00_inbox/urls.md)."
-  say "  - Review changes with git status --short."
+  say "  - Review changes with git status --short for a Git copy, or compare with the original ZIP."
   case "$AUTO_COMMIT" in
     on)
-      say "  - Per Step 6, stage only the files changed by setup and run python3 scripts/wiki-paths.py check."
+      say "  - Per Step 6, verify the Git root and identity, then stage the setup files (including the original files for ZIP) and check their paths."
       say "  - git commit -m 'init: set up personal wiki'"
       say "  - Push only if the owner enabled it for an approved private remote, after checking HEAD."
       ;;
@@ -369,10 +369,10 @@ else
   say "  - 50_meta/profile.md を埋める（技術レベルは必ず）"
   say "  - 最初の柱は getting-started。名前を変える場合は柱のフォルダと両方の目次の入口をそろえる"
   say "  - 同梱済みの投函口を確認する（既定: 00_inbox/urls.md）"
-  say "  - git status --short で変更を確認する"
+  say "  - Git でコピーした場合は git status --short、ZIP の場合は元の ZIP との比較で変更を確認する"
   case "$AUTO_COMMIT" in
     on)
-      say "  - Step 6 に沿って今回のファイルだけをステージし、python3 scripts/wiki-paths.py check を実行する"
+      say "  - Step 6 に沿って Git のルートと名前・メールを確かめ、今回のファイル（ZIP なら元の配布ファイルも）を個別に指定して検査する"
       say "  - git commit -m 'init: llm-wiki-starter から Vault を初期化'"
       say "  - 持ち主が承認済みの非公開同期先への push を有効にした場合だけ、scripts/wiki-push.py と Wiki Rules の手順で全履歴を確認してから同期する"
       ;;

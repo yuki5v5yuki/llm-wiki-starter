@@ -28,17 +28,23 @@
 
 ## Step 0: 前提を確認する
 
-最初に`git --no-optional-locks status --short`を実行し、他の作業の未コミット変更がないか読み取りで確認する。変更が重なる場合は初期化を続けず、対象をユーザーへ報告する。
+先に `git --version` で Git が使えることを確かめる。Vault のルートで `git rev-parse --show-toplevel` を実行し、次のどちらかを確認する。
+
+- **Git でコピー（clone）した場合**：表示されたルートが Vault 自体なら、`git --no-optional-locks status --short --untracked-files=all` で既存の変更を確認する。初期化で触るファイルに既存の変更がある場合や、コミットに入れる準備（ステージ）済みの変更がある場合は、作業を止めて持ち主に知らせる。ほかの未コミット変更は一覧に控え、Step 6 の対象から外す。
+- **ZIP から展開した場合**：Git が「リポジトリではない」と返し、Vault や親フォルダに `.git`（ファイルまたはフォルダ）がなければ、`git status` は省いて進む。元の ZIP から、外側のフォルダ名を除いた配布ファイルの一覧を控える。隠しファイルも含め、展開したファイルを元の ZIP と照合する。足りないファイルや書きかけがあれば持ち主に知らせ、新しく展開したコピーを使うか確認する。フォルダにある別のファイルは初回コミットの対象にしない。
+
+親フォルダが Git のルートとして表示された場合は、ZIP を Git 管理の外に展開するよう案内して止める。権限エラーや、`GIT_DIR` などで Git の操作先が別に指定されている場合も、操作先を確認できるまで作業を止める。
 
 Codex Desktopで実行する場合は、**LocalでこのVaultをprimary folderとして開いていること**を確認する。初期セットアップをCloudやWorktreeで実行しない。CloudはローカルVaultを扱えず、WorktreeはObsidianが見ている本体と別コピーになる。
 
 ```bash
-git --version && python3 --version && rg --version | head -1
+git --version
+python3 --version
+rg --version
 perl -e 'print "perl OK\n"'
-git config --get user.name && git config --get user.email
 ```
 
-足りない道具があれば、ユーザーに入れてもらうかインストールを提案する（`brew install ripgrep` など）。Gitの名前・メールが空なら、commit前にユーザー自身の値を設定してもらう。Obsidianは任意。yt-dlpはYouTube字幕を取り込みたい場合だけ。
+足りない道具は [README の準備案内](../README.md) を使って案内する。ripgrep は macOS（Homebrew）なら `brew install ripgrep`、Debian / Ubuntu なら `sudo apt install ripgrep`、Fedora なら `sudo dnf install ripgrep`、Windows（PowerShell）なら `winget install BurntSushi.ripgrep.MSVC`。[ripgrep 公式の案内](https://github.com/BurntSushi/ripgrep#installation) にほかの方法もある。Windows は Git Bash で手順を進め、`python3` がなければ Python 3 を指す `python` に読み替える。Obsidian は任意。yt-dlp は YouTube 字幕を取り込みたい場合だけ使う。
 
 検索・点検は Python の追加ライブラリなしで始められる。点検の終了コードは、0 がエラー・判定保留なし、1 がエラーあり、2 が判定保留のみ。複雑な YAML による保留は、仮想環境に PyYAML を入れて同じ点検をやり直せる。
 
@@ -60,6 +66,8 @@ Ask the setup questions in the owner's language, then end the turn. Wait for an 
 | 6 | クラウド AI に絶対見せてはいけない資料はありますか？（家族・仕事・顧客の情報など） | ない | `RESTRICTED` |
 | 7 | 初期化の変更をコミットし、以後も ingest / compile が成功した時に自動コミットしますか？「しない」なら、初期化後も変更は未ステージ・未コミットで残します | する | `AUTO_COMMIT` |
 | 8 | commit後に承認済みの非公開リモートへ自動pushしますか？ | **しない**（ローカルのみ） | `AUTO_PUSH` |
+
+初回コミットを選んだとき Git の名前やメールが空なら、Step 6 で必要な値だけを追加で聞き、明示の返答を待つ。
 
 任意で 9 問目: 「あなたはコードを書く人ですか、AI に書いてもらう側ですか？」 → `50_meta/profile.md` の技術レベルと、`50_meta/deliverable-style.md` を残すか薄くするかに使う。
 
@@ -147,18 +155,14 @@ ingestが処理に成功した行だけ`- [x]`に変わる。このファイル�
 
 ## Step 6: Git
 
-`AUTO_COMMIT=しない` の場合は `git status --short` で確認して終える。この初期化では `git init`、ステージ、コミット、push を行わない。`AUTO_COMMIT=する` の場合だけ、以下を実行する。
+`AUTO_COMMIT=しない`、または返答がまだない場合は、変更を確認するだけで終える。Git がある Vault では `git --no-optional-locks status --short`、ZIP の Vault では Step 0 の一覧との比較で確認する。
 
-```bash
-cd <VAULT_PATH>
-git init -b main 2>/dev/null || git init
-git status --short
-# 上の一覧から、この初期化で作成・変更したパスだけを明示して git add -- <path...>
-python3 scripts/wiki-paths.py check &&
-  git commit -m "init: llm-wiki-starter から Vault を初期化"  # AUTO_COMMIT=する場合だけ
-```
+持ち主が `AUTO_COMMIT=する` と選んだ場合は、次の順で進む。
 
-初回でも`git add -A`や`git add .`は使わない。もともとあった未コミット変更を巻き込まないため、AIはステージするパスを列挙してから実行する。
+1. **Vault のルートを再確認する。** Step 0 と同じルート判定を行う。親の Git が見えたり、予定外の変更が記録対象に加わったりした場合は止める。ZIP で Git がまだない場合だけ、Vault のルートで `git init -b main` を実行する。
+2. **Git に記録する名前とメールを確かめる。** `git config --get user.name` と `git config --get user.email` を別々に確認する。未設定または空の項目は、コミット履歴に残す値を持ち主に聞き、返答を待つ。GitHub で普段のメールを出したくない人には、[Settings → Emails にある GitHub の noreply アドレス](https://docs.github.com/en/account-and-profile/how-tos/email-preferences/setting-your-commit-email-address) を案内する。空だった項目だけを、初期化済みのこの Vault で `git config --local user.name "<持ち主の名前>"` または `git config --local user.email "<持ち主のメール>"` で設定する。
+3. **ファイルを一つずつ指定する。** 先に `git diff --cached --name-only` が空であることを確認する。既にステージ済みのファイルがあれば作業を止める。clone では、今回作成・変更した Vault 内のファイルだけを選ぶ。ZIP では、Step 0 で控えた元の配布ファイル全部（変更のないファイルと隠しファイルも含む）と、今回 Vault 内に作った記録対象のファイルを選ぶ。渡すのは確認済みのファイルの相対パスだけ。`git --literal-pathspecs add --` の後ろに個別に並べる。フォルダ単位の指定、`git add .`、`git add -A` は使わない。
+4. **記録する内容を見てからコミットする。** ステージ後は `git diff --cached --name-status` と `git diff --cached` で、対象の漏れや混入がないか照合する。ZIP では Step 0 の配布一覧が全て入っていることも確認する。除外設定などで入らないファイルがあれば、理由を確かめて持ち主に報告する。問題がなければ `python3 scripts/wiki-paths.py check` を通し、`git commit -m "init: llm-wiki-starter から Vault を初期化"` で記録する。
 
 `REMOTE` を使う場合は、本人が承認した非公開リモートと対象ブランチを設定し、送信する内容を確認する。ローカルの保存が済んだら `python3 scripts/wiki-paths.py check --ref HEAD` を通す。`AUTO_PUSH` に従い、[共通手順](../50_meta/wiki-rules.md#git-での保存と同期) の `scripts/wiki-push.py` で初回に送る履歴全体を確認する。リモートの作成や公開範囲の変更には本人の承認が必要。
 
@@ -202,10 +206,12 @@ Write or update the first journal after checking the outcome of Hello Wiki. If t
 
 ## 手で進める人のための短縮版
 
+作業前に Step 0 で Vault の場所と既存の変更を確認し、Step 1 の選択を決める。
+
 1. `_starter/bin/setup.sh --vault <パス> --owner <名前> --agents <使う AI>` を実行
 2. `50_meta/profile.md` を埋める
 3. 最初の柱は `getting-started`。変える場合は Step 3 の手順で両方の目次を合わせる
 4. 同梱済みの`00_inbox/urls.md`を投函口として確認する
-5. 自動コミットを選んだ場合だけ、Gitで初期化して今回のパスをステージし、名前を検査してコミットする。push するのは承認済みの同期先があり、設定で選んだ場合だけ。自動コミットを選ばなければ確認だけ行い、変更を未ステージ・未コミットで残す
+5. 自動コミットを選んだ場合だけ、Step 6 の clone / ZIP の分岐に従って対象を選び、ファイル名と中身を確認してコミットする。push するのは承認済みの同期先があり、設定で選んだ場合だけ。自動コミットを選ばなければ確認だけ行い、変更を未ステージ・未コミットで残す
 6. 新しいCodexタスクでAGENTSと4スキルを確認する
 7. Step 7に沿ってHello Wikiを実行し、lintと検索で結果を確かめる。その結果に合わせて初回の日誌を書き、すでに日誌があれば更新する（「初回の日誌 / First journal」と同じ扱い）

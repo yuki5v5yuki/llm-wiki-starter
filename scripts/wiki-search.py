@@ -153,7 +153,15 @@ def run_ripgrep(args: list[str], paths: list[Path]) -> str:
     try:
         out = subprocess.run(cmd, capture_output=True, text=True, timeout=10)
     except FileNotFoundError:
-        print("ERROR: ripgrep (rg) not found. Install with: brew install ripgrep", file=sys.stderr)
+        print(
+            "ERROR: ripgrep (rg) not found.\n"
+            "  macOS (Homebrew): brew install ripgrep\n"
+            "  Debian/Ubuntu: sudo apt install ripgrep\n"
+            "  Fedora: sudo dnf install ripgrep\n"
+            "  Windows (PowerShell): winget install BurntSushi.ripgrep.MSVC\n"
+            "  https://github.com/BurntSushi/ripgrep#installation",
+            file=sys.stderr,
+        )
         sys.exit(1)
     except subprocess.TimeoutExpired:
         print("ERROR: ripgrep timeout (10s)", file=sys.stderr)
