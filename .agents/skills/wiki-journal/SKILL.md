@@ -25,6 +25,8 @@ Git方針は、ユーザーの今回の指示、次にprofileの「Wiki運用設
 
 ## 書く内容
 
+人について書くときは、Vault の `50_meta/wiki-rules.md` の「人について書くとき」に従う。
+
 同日・同トピックの既存エントリがあれば新規ファイルを増やさず、日時または内容が分かる`## 追記`を足す。なければ`YYYY-MM-DD_<lowercase-kebab-slug>.md`を作る。
 
 `40_templates/journal-template.md`と`50_meta/wiki-rules.md`に従い、最低限次を残す。
