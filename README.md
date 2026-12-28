@@ -8,7 +8,7 @@ Wiki を作る前に、[いつもの AI に一問だけ聞いてもらう](./doc
 
 **記事やメモを入れると、AI が読み比べて、あとから探せる自分用の Wiki にまとめてくれます。**
 
-作者の実例は [今のAI構成図](./docs/my-ai-setup.md#routes) と [説明し直さずに済むまでの経緯](./docs/my-ai-setup.md#why-it-changed) から読めます。
+作者の実例は [今のAI構成図](./docs/my-ai-setup.md#routes)、[説明し直さずに済むまでの経緯](./docs/my-ai-setup.md#why-it-changed)、[現在地と、このあと](./docs/now.md) から読めます。
 
 パソコンでセットアップする前に、[Git](https://git-scm.com/install/)（変更の記録）、[Python 3](https://www.python.org/downloads/)（Wiki の道具を動かす）、[ripgrep](https://github.com/BurntSushi/ripgrep#installation)（検索）を用意します。ターミナルで `git --version`、`python3 --version`、`rg --version` がそれぞれ表示されれば準備できています。Windows では Git Bash を開き、`python3` がなければ `python --version` で Python 3 を確認します。
 

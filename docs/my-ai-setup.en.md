@@ -1,6 +1,6 @@
 # Where I go to ask each AI for help
 
-As of December 21, 2026. My Mac is my everyday desk, and I send heavier jobs to my Windows OMEN. I also talk to assistants from my phone when I am out. The app I open and the computer that does the work can be different. Fuchikoma in Slack lives on my Mac, while Ada in the same Slack runs in the cloud.
+As of December 28, 2026. My Mac is my everyday desk, and I send heavier jobs to my Windows OMEN. I also talk to assistants from my phone when I am out. The app I open and the computer that does the work can be different. In Slack, for example, some bots run on my Mac and others run in the cloud.
 
 [Back to section 6 of Nine Months](nine-months.en.md#6-my-current-setup-no-need-to-copy-it) · [日本語の正本](my-ai-setup.md)
 
@@ -13,7 +13,7 @@ Follow the arrows for the app, the bot, what runs it, what it can read or leave 
 ```text
 Me
 ├ Orca chat on Mac → Ray, or ask a specialist directly
-│  ├ Ray → Orca on Mac → read/edit master wiki → Codex / Astra (trial)
+│  ├ Ray → Orca on Mac → read/edit master wiki → Claude
 │  ├ Otter → Orca on Mac → project files and changes → Codex
 │  ├ Beluga / Aurelia → Orca on Mac → designs and prototypes → Claude
 │  ├ Europa → Orca on Mac → X and web, reports back → Grok
@@ -66,7 +66,7 @@ In April I put several bots in Discord. The small local models could take a long
 
 When I put Ada, Fuchikoma, and Tachikoma together in Slack in October, all three used GPT-family models. Fuchikoma uses Claude now. In November I connected Orca on the Mac and the OMEN. In December I began trying out having Ray call specialists with different models and bring back their results. I still use Slack too.
 
-The December 16 diagram counted nine Orca bots. On the 21st I found nine registered on the Mac and two on the OMEN. Beluga and Kraken were the additions. The diagram shows the representative ones. Ray is trying Codex (Astra) after using Claude Code. Drift is also part of my trial to see whether to keep Google AI Pro. My next ChatGPT and Claude plans are still under consideration, so I treat today's model choices and future subscriptions separately.
+The December 16 diagram counted nine Orca bots. On the 21st I found nine registered on the Mac and two on the OMEN. Beluga and Kraken were the additions. The diagram shows the representative ones. My intake bot Ray switched from Claude Code to a trial of Codex (Astra) and was using Claude as of December 28. I am still using Drift in Antigravity to see whether to keep Google AI Pro. I have decided to keep using both ChatGPT and Claude.
 
 <a id="why-it-changed"></a>
 

@@ -1,6 +1,6 @@
 # 私はどこから、どの AI に頼んでいるか
 
-2026年12月21日時点。私は Mac を普段の作業机にして、Windows の OMEN に重い処理を任せている。外出中はスマホからも話す。どの入口を使っても同じ Bot に着くわけではない。たとえば、Slack のフチコマは Mac にいて、同じ Slack の Ada はクラウドで動く。
+2026年12月28日時点。私は Mac を普段の作業机にして、Windows の OMEN に重い処理を任せている。外出中はスマホからも話す。どの入口を使っても同じ Bot に着くわけではない。たとえば、同じ Slack の中に、Mac で動く Bot とクラウドで動く Bot がいる。
 
 [「9か月」第6節へ戻る](nine-months.md#6-私の今の構成まねしなくていい) · [English](my-ai-setup.en.md)
 
@@ -13,7 +13,7 @@
 ```text
 私
 ├ Mac の Orca チャット → Ray、または担当を直接指名
-│  ├ Ray → Mac の Orca → Wiki 正本を読む・記録 → Codex／Astra（試用）
+│  ├ Ray → Mac の Orca → Wiki 正本を読む・記録 → Claude
 │  ├ Otter → Mac の Orca → 作業ファイル・差分 → Codex
 │  ├ Beluga / Aurelia → Mac の Orca → 設計・試作 → Claude
 │  ├ Europa → Mac の Orca → X・Web → 調査結果を返す → Grok
@@ -66,7 +66,7 @@ Wiki に残す道も二つある。Mac の編集担当は手元の原本を編�
 
 10月に Slack へ Ada・フチコマ・タチコマを並べた時点では、3体とも GPT 系だった。今のフチコマは Claude を使う。11月に Orca の Mac と OMEN をつなぎ、12月には違うモデルの担当を Ray が呼んで結果を返す形を試し始めた。Slack の窓口も使っている。
 
-12月16日の図では Orca は9体。21日に確認した登録は Mac に9体、OMEN に2体で、後から増えたのは Beluga と Kraken。図には代表だけを載せた。Ray は Claude Code から Codex（Astra）に替えて試用中。Drift の Antigravity も、Google AI Pro を続けるか見ている途中だ。ChatGPT や Claude の次の契約は検討中なので、今のモデルの指定と次の契約は別に考えている。
+12月16日の図では Orca は9体。21日に確認した登録は Mac に9体、OMEN に2体で、後から増えたのは Beluga と Kraken。図には代表だけを載せた。受付の Ray は、Claude Code から Codex（Astra）に替えて試したあと、12月28日の時点では Claude を使っている。Drift の Antigravity は、Google AI Pro を続けるか見ている途中だ。今後も ChatGPT と Claude の両方を使い続けることにした。
 
 <a id="why-it-changed"></a>
 
